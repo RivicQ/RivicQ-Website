@@ -20,6 +20,11 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      '/api/v1/zkp': {
+        target: 'http://localhost:8081',
+        changeOrigin: true,
+        secure: false,
+      },
       '/api': {
         target: 'http://localhost:3000',
         changeOrigin: true,

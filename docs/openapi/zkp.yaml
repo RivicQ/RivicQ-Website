@@ -1,0 +1,234 @@
+openapi: "3.1.0"
+info:
+  title: "RivicQ ZKP Privacy Module API"
+  description: |
+    Zero-Knowledge Proof service for cryptographic compliance verification.
+    Uses gnark (Go) for Groth16 zk-SNARKs with MiMC hashing.
+    Supports three claim types: PQC migration status, weak key absence, and general compliance.
+  version: "1.0.0"
+  contact:
+    name: "RivicQ Engineering"
+    email: "engineering@rivicq.de"
+
+servers:
+  - url: "http://localhost:8081"
+    description: "Development — Go ZKP service"
+  - url: "https://api.rivicq.de/zkp"
+    description: "Production"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "JWT token containing tenant_id and user_id claims"
+    TenantHeader:
+      type: apiKey
+      in: header
+      name: X-Tenant-ID
+      description: "Tenant identifier for demo/dev environments"
+
+  schemas:
+    ClaimType:
+      type: string
+      enum: [pqc_migration_status, no_weak_keys, compliant_status]
+      description: "Type of compliance claim to prove"
+
+    ProveRequest:
+      type: object
+      required: [claim_type, secret_value]
+      properties:
+        claim_type:
+          $ref: "#/components/schemas/ClaimType"
+        secret_value:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          description: "Evidence value used to generate the proof (e.g., migration status string)"
+
+    ProveResponse:
+      type: object
+      properties:
+        proof_id:
+          type: string
+          format: uuid
+          description: "Unique proof identifier"
+        claim_type:
+          $ref: "#/components/schemas/ClaimType"
+        status:
+          type: string
+          enum: [generated]
+        created_at:
+          type: string
+          format: date-time
+        proof_data:
+          type: string
+          format: base64
+          description: "Base64-encoded Groth16 proof binary"
+        public_witness:
+          type: string
+          format: base64
+          description: "Base64-encoded public witness for verification"
+
+    VerifyResponse:
+      type: object
+      properties:
+        proof_id:
+          type: string
+          format: uuid
+        valid:
+          type: boolean
+          description: "Whether the proof cryptographically verifies"
+        message:
+          type: string
+
+    ProofListItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+        claim_type:
+          $ref: "#/components/schemas/ClaimType"
+        status:
+          type: string
+          enum: [generated, verified, failed]
+        created_at:
+          type: string
+          format: date-time
+
+    ListProofsResponse:
+      type: object
+      properties:
+        proofs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProofListItem"
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+
+  parameters:
+    ProofIdParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: "Proof identifier"
+
+paths:
+  /api/v1/zkp/prove:
+    post:
+      summary: "Generate a zero-knowledge proof"
+      description: |
+        Creates a Groth16 zk-SNARK proof that the prover knows a secret value
+        whose MiMC hash matches a public commitment. The proof can be verified
+        without revealing the secret.
+      operationId: generateProof
+      tags: [Proofs]
+      security:
+        - BearerAuth: []
+        - TenantHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProveRequest"
+      responses:
+        "200":
+          description: "Proof generated successfully"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProveResponse"
+        "400":
+          description: "Invalid request (missing/invalid fields)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: "Proof generation failed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/zkp/verify/{id}:
+    get:
+      summary: "Verify a zero-knowledge proof"
+      description: |
+        Verifies a previously generated proof using the stored proving key.
+        Returns whether the proof is valid and updates the proof status.
+      operationId: verifyProof
+      tags: [Proofs]
+      security:
+        - BearerAuth: []
+        - TenantHeader: []
+      parameters:
+        - $ref: "#/components/parameters/ProofIdParam"
+      responses:
+        "200":
+          description: "Verification result"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+        "404":
+          description: "Proof not found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: "Verification failed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/zkp/proofs:
+    get:
+      summary: "List proofs for the current tenant"
+      description: "Returns all proofs associated with the authenticated tenant."
+      operationId: listProofs
+      tags: [Proofs]
+      security:
+        - BearerAuth: []
+        - TenantHeader: []
+      responses:
+        "200":
+          description: "Proof list"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListProofsResponse"
+
+  /api/v1/zkp/health:
+    get:
+      summary: "Health check"
+      operationId: healthCheck
+      tags: [System]
+      responses:
+        "200":
+          description: "Service is healthy"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "ok"
+                  service:
+                    type: string
+                    example: "zkp-privacy-module"

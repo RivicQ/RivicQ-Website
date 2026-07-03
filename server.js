@@ -6,12 +6,18 @@ import helmet from 'helmet';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import nodemailer from 'nodemailer';
+import { createProxyMiddleware } from 'http-proxy-middleware';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.join(__dirname, 'dist');
 const sourceIndexFile = path.join(__dirname, 'index.html');
 const distIndexFile = path.join(distDir, 'index.html');
+const platformDir = path.join(__dirname, 'platform');
+const platformIndexFile = path.join(platformDir, 'index.html');
+
+const CRYPTOBOM_API_TARGET = process.env.CRYPTOBOM_API_TARGET || 'http://localhost:8080';
+const ZKP_API_TARGET = process.env.ZKP_API_TARGET || 'http://localhost:8081';
 
 dotenv.config();
 
@@ -99,7 +105,7 @@ app.use(helmet({
 
 const corsOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',').map(o => o.trim())
-  : ['http://localhost:3000', 'http://localhost:5173', 'https://rivicq.de', 'https://www.rivicq.de'];
+  : ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:5174', 'http://localhost:8080', 'http://localhost:9090', 'https://rivicq.de', 'https://www.rivicq.de'];
 
 app.use(cors({
   origin: corsOrigins,
@@ -122,6 +128,34 @@ const csrfCheck = (req, res, next) => {
 
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+
+/* ── API Proxies ──────────────────────────────────────────────── */
+app.use('/api/cryptobom', createProxyMiddleware({
+  target: CRYPTOBOM_API_TARGET,
+  changeOrigin: true,
+  pathRewrite: { '^/api/cryptobom': '' },
+  on: {
+    proxyReq: (proxyReq) => {
+      if (!proxyReq.getHeader('host')) {
+        proxyReq.setHeader('host', new URL(CRYPTOBOM_API_TARGET).host);
+      }
+    },
+  },
+}));
+
+app.use('/api/zkp', createProxyMiddleware({
+  target: ZKP_API_TARGET,
+  changeOrigin: true,
+  pathRewrite: { '^/api/zkp': '' },
+  on: {
+    proxyReq: (proxyReq) => {
+      if (!proxyReq.getHeader('host')) {
+        proxyReq.setHeader('host', new URL(ZKP_API_TARGET).host);
+      }
+    },
+  },
+}));
+
 app.use(express.static(distDir, { dotfiles: 'allow' }));
 
 /**
@@ -434,6 +468,8 @@ app.get('/api/health', (req, res) => {
   const buildExists = fs.existsSync(distIndexFile);
   const uptime = process.uptime();
 
+  const platformExists = fs.existsSync(platformIndexFile);
+
   res.json({
     status: buildExists ? 'ok' : 'degraded',
     timestamp: new Date().toISOString(),
@@ -441,6 +477,9 @@ app.get('/api/health', (req, res) => {
     uptime: Math.floor(uptime),
     checks: {
       build: buildExists ? 'ok' : 'missing',
+      platform: platformExists ? 'built' : 'not-built',
+      cryptobom: CRYPTOBOM_API_TARGET,
+      zkp: ZKP_API_TARGET,
       smtp: smtpConfigured ? (smtpVerified ? 'verified' : 'configured') : 'not-configured',
       rateLimitEntries: rateLimitMap.size,
     },
@@ -460,6 +499,11 @@ app.get('/api/health/env', (req, res) => {
  *  Error Handling & Fallback
  * ====================================================================
  */
+/* ── Platform static files ────────────────────────────────────── */
+if (fs.existsSync(platformDir)) {
+  app.use('/platform', express.static(platformDir, { dotfiles: 'allow' }));
+}
+
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ error: 'API route not found.' });
@@ -467,6 +511,11 @@ app.use((req, res) => {
 
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed.' });
+  }
+
+  /* Platform SPA fallback — serve index.html for /platform/* routes */
+  if (req.path.startsWith('/platform') && fs.existsSync(platformIndexFile)) {
+    return res.sendFile(platformIndexFile);
   }
 
   if (fs.existsSync(distIndexFile)) {
@@ -493,6 +542,9 @@ app.listen(port, () => {
   console.log(`║   Env:      ${(process.env.NODE_ENV || 'development').padEnd(28)}║`);
   console.log(`║   SMTP:     ${(smtpConfigured ? 'configured' : 'not configured').padEnd(28)}║`);
   console.log(`║   Build:    ${(fs.existsSync(distIndexFile) ? 'found' : 'not found (dev mode)').padEnd(28)}║`);
+  console.log(`║   Platform: ${(fs.existsSync(platformIndexFile) ? 'deployed' : 'not built').padEnd(28)}║`);
+  console.log(`║   CryptoBOM:${(CRYPTOBOM_API_TARGET).padEnd(28)}║`);
+  console.log(`║   ZKP:      ${(ZKP_API_TARGET).padEnd(28)}║`);
   console.log(`╚══════════════════════════════════════════╝\n`);
 });
 

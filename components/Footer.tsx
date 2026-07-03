@@ -11,16 +11,17 @@ const footerSections = [
       { label: 'RQSP Protocol', path: '/rqsp' },
       { label: 'SDK & APIs', path: '/sdk' },
       { label: 'Platform', path: '/platform' },
+      { label: 'Privacy & Proofs', path: '/privacy-proofs' },
     ],
   },
   {
     label: 'Company',
     links: [
-      { label: 'Vision', path: '/vision' },
-      { label: 'Mission', path: '/mission' },
+      { label: 'Partners', path: '/partner' },
+      { label: 'Vision & Mission', path: '/vision' },
       { label: 'Story', path: '/story' },
       { label: 'Team', path: '/team' },
-      { label: 'Careers', path: '/careers' },
+      { label: 'Ambassadors', path: '/careers' },
       { label: 'Investors', path: '/investors' },
     ],
   },
@@ -28,19 +29,19 @@ const footerSections = [
     label: 'Resources',
     links: [
       { label: 'Blog', path: '/blog' },
-      { label: 'Research', path: '/research' },
-      { label: 'Glossary', path: '/glossary' },
+      { label: 'Use Cases', path: '/use-cases' },
       { label: 'Compliance', path: '/compliance' },
+      { label: 'Research', path: '/research' },
       { label: 'Learning Center', path: '/learning' },
+      { label: 'Glossary', path: '/glossary' },
     ],
   },
   {
     label: 'Connect',
     links: [
-      { label: 'Partner Program', path: '/partner' },
       { label: 'Ecosystem', path: '/ecosystem' },
       { label: 'Enterprise', path: '/enterprise' },
-      { label: 'Help & Support', path: '/help' },
+      { label: 'Pricing', path: '/pricing' },
     ],
   },
   {
@@ -123,13 +124,23 @@ export default function Footer() {
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {section.links.map(link => (
                     <li key={link.path}>
-                      <Link to={link.path} style={{
-                        color: '#64748B', textDecoration: 'none', fontSize: '0.82rem',
-                        transition: 'color 200ms',
-                      }}
-                        onMouseEnter={e => { e.currentTarget.style.color = '#FFFFFF'; }}
-                        onMouseLeave={e => { e.currentTarget.style.color = '#64748B'; }}
-                      >{link.label}</Link>
+                      {link.path.startsWith('/platform') ? (
+                        <a href={link.path} style={{
+                          color: '#64748B', textDecoration: 'none', fontSize: '0.82rem',
+                          transition: 'color 200ms',
+                        }}
+                          onMouseEnter={e => { e.currentTarget.style.color = '#FFFFFF'; }}
+                          onMouseLeave={e => { e.currentTarget.style.color = '#64748B'; }}
+                        >{link.label}</a>
+                      ) : (
+                        <Link to={link.path} style={{
+                          color: '#64748B', textDecoration: 'none', fontSize: '0.82rem',
+                          transition: 'color 200ms',
+                        }}
+                          onMouseEnter={e => { e.currentTarget.style.color = '#FFFFFF'; }}
+                          onMouseLeave={e => { e.currentTarget.style.color = '#64748B'; }}
+                        >{link.label}</Link>
+                      )}
                     </li>
                   ))}
                 </ul>

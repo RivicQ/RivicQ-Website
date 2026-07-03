@@ -12,10 +12,6 @@ const SDK = React.lazy(() => import('./pages/SDK'));
 const Solutions = React.lazy(() => import('./pages/Solutions'));
 const Roadmap = React.lazy(() => import('./pages/Roadmap'));
 const Team = React.lazy(() => import('./pages/Team'));
-const Careers = React.lazy(() => import('./pages/Careers'));
-const Resources = React.lazy(() => import('./pages/Resources'));
-const UseCases = React.lazy(() => import('./pages/UseCases'));
-const Services = React.lazy(() => import('./pages/Services'));
 const Blog = React.lazy(() => import('./pages/Blog'));
 const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const Story = React.lazy(() => import('./pages/Story'));
@@ -26,29 +22,20 @@ const Privacy = React.lazy(() => import('./pages/Privacy'));
 const TrustCenter = React.lazy(() => import('./pages/TrustCenter'));
 const Glossary = React.lazy(() => import('./pages/Glossary'));
 const Methodology = React.lazy(() => import('./pages/Methodology'));
-const Partner = React.lazy(() => import('./pages/Partner'));
 const Investors = React.lazy(() => import('./pages/Investors'));
 const QuantumResearch = React.lazy(() => import('./pages/QuantumResearch'));
-const PitchDeck = React.lazy(() => import('./pages/PitchDeck'));
 const Enterprise = React.lazy(() => import('./pages/Enterprise'));
-const BetaSignup = React.lazy(() => import('./pages/BetaSignup'));
 const Ecosystem = React.lazy(() => import('./pages/Ecosystem'));
 const Learning = React.lazy(() => import('./pages/Learning'));
-const Telecom = React.lazy(() => import('./pages/Telecom'));
 const CookiePolicy = React.lazy(() => import('./pages/CookiePolicy'));
 const Vision = React.lazy(() => import('./pages/Vision'));
 const Mission = React.lazy(() => import('./pages/Mission'));
+const Services = React.lazy(() => import('./pages/Services'));
+const UseCases = React.lazy(() => import('./pages/UseCases'));
+const Careers = React.lazy(() => import('./pages/Careers'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
-
-// New key screens
-const Dashboard = React.lazy(() => import('./pages/Dashboard'));
-const Login = React.lazy(() => import('./pages/Login'));
-const Signup = React.lazy(() => import('./pages/Signup'));
-const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword'));
-const Profile = React.lazy(() => import('./pages/Profile'));
-const Settings = React.lazy(() => import('./pages/Settings'));
-const SearchPage = React.lazy(() => import('./pages/Search'));
-const Help = React.lazy(() => import('./pages/Help'));
+const PrivacyProofs = React.lazy(() => import('./pages/PrivacyProofs'));
+const Partner = React.lazy(() => import('./pages/Partner'));
 
 const titles: Record<string, string> = {
   '/': 'RivicQ — Quantum-Safe Encryption Infrastructure',
@@ -63,12 +50,10 @@ const titles: Record<string, string> = {
   '/pricing': 'Encryption Platform Pricing | RivicQ',
   '/team': 'Encryption Engineering Team | RivicQ',
   '/story': 'Our Encryption Journey | RivicQ',
-  '/vision': 'Vision — Quantum-Safe World | RivicQ',
+  '/vision': 'Vision & Mission — Quantum-Safe World | RivicQ',
   '/mission': 'Mission — Make PQC Practical | RivicQ',
-  '/careers': 'Ambassador Program | RivicQ',
   '/learning': 'Learning Center | RivicQ',
   '/investors': 'Encryption Infrastructure Investor Relations | RivicQ',
-  '/partner': 'Encryption Partner Program | RivicQ',
   '/resources': 'PQC Encryption Resources & Library | RivicQ',
   '/blog': 'PQC Encryption Blog & Insights | RivicQ',
   '/trust': 'Encryption Trust Center | RivicQ',
@@ -78,22 +63,13 @@ const titles: Record<string, string> = {
   '/methodology': 'Encryption Migration Methodology | RivicQ',
   '/legal': 'Legal & Imprint | RivicQ',
   '/privacy': 'Privacy Policy | RivicQ',
+  '/privacy-proofs': 'ZKP Privacy Protocol — zk-SNARK Compliance Module | RivicQ',
   '/cookie-policy': 'Cookie Policy | RivicQ',
-  '/beta-signup': 'PQC Encryption Beta Signup | RivicQ',
   '/ecosystem': 'Research Ecosystem & Partners | RivicQ',
-  '/telecom': 'Telecommunications Encryption — 5G, HSM, ETSI QSC | RivicQ',
+  '/careers': 'Ambassador Program & Careers | RivicQ',
   '/enterprise': 'Enterprise Encryption — Talk to Us | RivicQ',
-  '/pitch-deck': 'Encryption Infrastructure Investor Materials | RivicQ',
   '/research': 'PQC Encryption Research & R&D | RivicQ',
-  '/dashboard': 'CSPM Dashboard | RivicQ',
-  '/cspm': 'CSPM Dashboard | RivicQ',
-  '/login': 'Sign In | RivicQ',
-  '/signup': 'Create Account | RivicQ',
-  '/forgot-password': 'Reset Password | RivicQ',
-  '/profile': 'Profile Settings | RivicQ',
-  '/settings': 'Preferences | RivicQ',
-  '/search': 'Search | RivicQ',
-  '/help': 'Help & Support | RivicQ',
+  '/partner': 'Partner Program — Technology & Channel Partners | RivicQ',
 };
 
 const RouteHandler = () => {
@@ -135,10 +111,8 @@ const App: React.FC = () => {
               <Route path="/story" element={<Story />} />
               <Route path="/vision" element={<Vision />} />
               <Route path="/mission" element={<Mission />} />
-              <Route path="/careers" element={<Careers />} />
               <Route path="/investors" element={<Investors />} />
-              <Route path="/partner" element={<Partner />} />
-              <Route path="/resources" element={<Resources />} />
+              <Route path="/resources" element={<Ecosystem />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:id" element={<BlogPost />} />
               <Route path="/trust" element={<TrustCenter />} />
@@ -149,25 +123,13 @@ const App: React.FC = () => {
               <Route path="/legal" element={<Legal />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />
-              <Route path="/beta-signup" element={<BetaSignup />} />
               <Route path="/ecosystem" element={<Ecosystem />} />
               <Route path="/learning" element={<Learning />} />
-              <Route path="/telecom" element={<Telecom />} />
+              <Route path="/careers" element={<Careers />} />
               <Route path="/enterprise" element={<Enterprise />} />
-              <Route path="/pitch-deck" element={<PitchDeck />} />
               <Route path="/research" element={<QuantumResearch />} />
-
-              {/* New key screens */}
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/cspm" element={<Dashboard />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/search" element={<SearchPage />} />
-              <Route path="/help" element={<Help />} />
-
+              <Route path="/privacy-proofs" element={<PrivacyProofs />} />
+              <Route path="/partner" element={<Partner />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

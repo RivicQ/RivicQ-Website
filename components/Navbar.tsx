@@ -86,6 +86,19 @@ export default function Navbar() {
                       transform: openDropdown === item.label ? 'rotate(180deg)' : 'rotate(0deg)',
                     }} />
                   </button>
+                ) : item.path.startsWith('/platform') ? (
+                  <a
+                    href={item.path}
+                    style={{
+                      padding: '8px 14px', borderRadius: 8, fontSize: '0.85rem',
+                      fontFamily: 'var(--rq-font-heading)',
+                      fontWeight: active ? 600 : 500,
+                      color: active ? 'var(--rq-primary)' : 'var(--rq-text-secondary)',
+                      textDecoration: 'none', transition: 'color 200ms',
+                    }}
+                  >
+                    {item.label}
+                  </a>
                 ) : (
                   <Link
                     to={item.path}
@@ -113,29 +126,54 @@ export default function Navbar() {
                     }}
                   >
                     {item.children.map((child) => (
-                      <Link
-                        key={child.path}
-                        to={child.path}
-                        onClick={() => setOpenDropdown(null)}
-                        style={{
-                          display: 'flex', flexDirection: 'column', gap: 1,
-                          padding: '10px 14px', borderRadius: 10,
-                          color: isActive(child.path) ? 'var(--rq-primary)' : 'var(--rq-text)',
-                          textDecoration: 'none', fontSize: '0.85rem',
-                          fontFamily: 'var(--rq-font-heading)',
-                          fontWeight: isActive(child.path) ? 600 : 500,
-                          transition: 'background 150ms',
-                        }}
-                        onMouseEnter={e => e.currentTarget.style.background = 'var(--rq-bg)'}
-                        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-                      >
-                        {child.label}
-                        {(child as any).description && (
-                          <span style={{ fontSize: '0.72rem', color: 'var(--rq-muted)', fontWeight: 400, fontFamily: 'var(--rq-font-body)' }}>
-                            {(child as any).description}
-                          </span>
-                        )}
-                      </Link>
+                      child.path.startsWith('/platform') ? (
+                        <a
+                          key={child.path}
+                          href={child.path}
+                          onClick={() => setOpenDropdown(null)}
+                          style={{
+                            display: 'flex', flexDirection: 'column', gap: 1,
+                            padding: '10px 14px', borderRadius: 10,
+                            color: 'var(--rq-text)', textDecoration: 'none', fontSize: '0.85rem',
+                            fontFamily: 'var(--rq-font-heading)',
+                            fontWeight: 500,
+                            transition: 'background 150ms',
+                          }}
+                          onMouseEnter={e => e.currentTarget.style.background = 'var(--rq-bg)'}
+                          onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                        >
+                          {child.label}
+                          {(child as any).description && (
+                            <span style={{ fontSize: '0.72rem', color: 'var(--rq-muted)', fontWeight: 400, fontFamily: 'var(--rq-font-body)' }}>
+                              {(child as any).description}
+                            </span>
+                          )}
+                        </a>
+                      ) : (
+                        <Link
+                          key={child.path}
+                          to={child.path}
+                          onClick={() => setOpenDropdown(null)}
+                          style={{
+                            display: 'flex', flexDirection: 'column', gap: 1,
+                            padding: '10px 14px', borderRadius: 10,
+                            color: isActive(child.path) ? 'var(--rq-primary)' : 'var(--rq-text)',
+                            textDecoration: 'none', fontSize: '0.85rem',
+                            fontFamily: 'var(--rq-font-heading)',
+                            fontWeight: isActive(child.path) ? 600 : 500,
+                            transition: 'background 150ms',
+                          }}
+                          onMouseEnter={e => e.currentTarget.style.background = 'var(--rq-bg)'}
+                          onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                        >
+                          {child.label}
+                          {(child as any).description && (
+                            <span style={{ fontSize: '0.72rem', color: 'var(--rq-muted)', fontWeight: 400, fontFamily: 'var(--rq-font-body)' }}>
+                              {(child as any).description}
+                            </span>
+                          )}
+                        </Link>
+                      )
                     ))}
                   </div>
                 )}
@@ -180,21 +218,48 @@ export default function Navbar() {
                     color: 'var(--rq-muted)', marginBottom: 6, padding: '0 4px',
                   }}>{item.label}</div>
                   {item.children.map((child) => (
-                    <Link
-                      key={child.path} to={child.path}
-                      onClick={() => setMobileOpen(false)}
-                      style={{
-                        display: 'block', padding: '8px 4px',
-                        color: isActive(child.path) ? 'var(--rq-primary)' : 'var(--rq-text)',
-                        textDecoration: 'none', fontSize: '0.9rem',
-                        fontFamily: 'var(--rq-font-heading)',
-                        fontWeight: isActive(child.path) ? 600 : 400,
-                      }}
-                    >
-                      {child.label}
-                    </Link>
+                    child.path.startsWith('/platform') ? (
+                      <a
+                        key={child.path} href={child.path}
+                        onClick={() => setMobileOpen(false)}
+                        style={{
+                          display: 'block', padding: '8px 4px',
+                          color: 'var(--rq-text)',
+                          textDecoration: 'none', fontSize: '0.9rem',
+                          fontFamily: 'var(--rq-font-heading)',
+                          fontWeight: 400,
+                        }}
+                      >
+                        {child.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={child.path} to={child.path}
+                        onClick={() => setMobileOpen(false)}
+                        style={{
+                          display: 'block', padding: '8px 4px',
+                          color: isActive(child.path) ? 'var(--rq-primary)' : 'var(--rq-text)',
+                          textDecoration: 'none', fontSize: '0.9rem',
+                          fontFamily: 'var(--rq-font-heading)',
+                          fontWeight: isActive(child.path) ? 600 : 400,
+                        }}
+                      >
+                        {child.label}
+                      </Link>
+                    )
                   ))}
                 </>
+              ) : item.path.startsWith('/platform') ? (
+                <a
+                  href={item.path} onClick={() => setMobileOpen(false)}
+                  style={{
+                    display: 'block', padding: '8px 4px',
+                    color: 'var(--rq-text)',
+                    textDecoration: 'none', fontSize: '0.9rem',
+                    fontFamily: 'var(--rq-font-heading)',
+                    fontWeight: 400,
+                  }}
+                >{item.label}</a>
               ) : (
                 <Link
                   to={item.path} onClick={() => setMobileOpen(false)}
