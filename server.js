@@ -7,6 +7,9 @@ import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import nodemailer from 'nodemailer';
 import { createProxyMiddleware } from 'http-proxy-middleware';
+import passport from 'passport';
+import { Strategy as GitHubStrategy } from 'passport-github2';
+import jwt from 'jsonwebtoken';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,12 +47,65 @@ checkEnv('SMTP_HOST', false, 'Defaults to smtp-relay.brevo.com');
 checkEnv('RATE_LIMIT_WINDOW_MS', false, 'Defaults to 900000 (15 min)');
 checkEnv('RATE_LIMIT_MAX_REQUESTS', false, 'Defaults to 100');
 checkEnv('VITE_FORM_ENDPOINT', true, 'Required — set to /api/contact or third-party endpoint');
+checkEnv('GITHUB_CLIENT_ID', false, 'Required for GitHub OAuth login');
+checkEnv('GITHUB_CLIENT_SECRET', false, 'Required for GitHub OAuth login');
+checkEnv('JWT_SECRET', false, 'Required for session token signing');
 
 for (const env of REQUIRED_ENV_VARS) {
   if (!process.env[env]) {
     console.error(`[FATAL] Missing required env var: ${env}`);
   }
 }
+
+/**
+ * ====================================================================
+ *  GitHub OAuth + JWT Authentication
+ * ====================================================================
+ */
+const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID || '';
+const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET || '';
+const GITHUB_CALLBACK_URL = process.env.GITHUB_CALLBACK_URL || 'http://localhost:3000/api/auth/github/callback';
+const JWT_SECRET = process.env.JWT_SECRET || 'rivicq-dev-jwt-secret-change-in-production';
+
+passport.use(new GitHubStrategy({
+  clientID: GITHUB_CLIENT_ID,
+  clientSecret: GITHUB_CLIENT_SECRET,
+  callbackURL: GITHUB_CALLBACK_URL,
+}, (accessToken, refreshToken, profile, done) => {
+  const user = {
+    id: profile.id,
+    username: profile.username,
+    displayName: profile.displayName,
+    avatarUrl: profile._json?.avatar_url,
+    email: profile._json?.email,
+    profileUrl: profile.profileUrl,
+  };
+  return done(null, user);
+}));
+
+passport.serializeUser((user, done) => done(null, user));
+passport.deserializeUser((user, done) => done(null, user));
+
+const signToken = (user) => jwt.sign({ user }, JWT_SECRET, { expiresIn: '7d' });
+const verifyToken = (token) => jwt.verify(token, JWT_SECRET);
+
+const authMiddleware = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'No token provided.' });
+  }
+  try {
+    const decoded = verifyToken(authHeader.split(' ')[1]);
+    req.user = decoded.user;
+    next();
+  } catch {
+    return res.status(401).json({ error: 'Invalid or expired token.' });
+  }
+};
+
+const FRONTEND_ORIGIN = process.env.NODE_ENV === 'production'
+  ? (process.env.CORS_ORIGIN || 'https://rivicq.de').split(',')[0].trim()
+  : 'http://localhost:5173';
 
 /**
  * ====================================================================
@@ -492,6 +548,39 @@ app.get('/api/health/env', (req, res) => {
     return res.json({ checks: ENV_CHECKS });
   }
   res.status(403).json({ error: 'Not available in production' });
+});
+
+/**
+ * ====================================================================
+ *  Auth Routes (GitHub OAuth)
+ * ====================================================================
+ */
+app.get('/api/auth/github', (req, res, next) => {
+  const { redirect: returnTo } = req.query;
+  const state = returnTo ? Buffer.from(returnTo).toString('base64') : '';
+  passport.authenticate('github', { scope: ['user:email'], state })(req, res, next);
+});
+
+app.get('/api/auth/github/callback',
+  passport.authenticate('github', {
+    failureRedirect: `${FRONTEND_ORIGIN}/login?error=auth_failed`,
+    session: false,
+  }),
+  (req, res) => {
+    const token = signToken(req.user);
+    const returnTo = req.query.state
+      ? Buffer.from(req.query.state, 'base64').toString('utf8')
+      : '/dashboard';
+    res.redirect(`${FRONTEND_ORIGIN}/login?token=${token}&redirect=${encodeURIComponent(returnTo)}`);
+  }
+);
+
+app.get('/api/auth/me', authMiddleware, (req, res) => {
+  res.json({ user: req.user });
+});
+
+app.post('/api/auth/logout', (req, res) => {
+  res.json({ success: true });
 });
 
 /**

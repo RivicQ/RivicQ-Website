@@ -1,15 +1,39 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Logo from '../components/Logo';
-import { Lock, Mail, Eye, EyeOff, Info } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, Info, Github } from 'lucide-react';
+
+const API_BASE = import.meta.env.DEV ? '' : '';
+const GITHUB_AUTH_URL = `${API_BASE}/api/auth/github`;
+
+function useAuthToken() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = searchParams.get('token');
+    const redirect = searchParams.get('redirect') || '/dashboard';
+    if (token) {
+      sessionStorage.setItem('rq_token', token);
+      navigate(redirect, { replace: true });
+    }
+  }, [searchParams, navigate]);
+}
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  useAuthToken();
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+  };
+
+  const handleGitHubLogin = () => {
+    const redirect = encodeURIComponent('/dashboard');
+    window.location.href = `${GITHUB_AUTH_URL}?redirect=${redirect}`;
   };
 
   return (
@@ -33,7 +57,7 @@ export default function Login() {
             fontSize: '0.78rem', color: 'var(--rq-warning)',
           }}>
             <Info size={16} style={{ flexShrink: 0 }} />
-            <span>Authentication backend coming soon. Dashboard data is for demo purposes.</span>
+            <span>Dashboard data is for demo purposes.</span>
           </div>
 
           <div style={{ textAlign: 'center', marginBottom: 28 }}>
@@ -46,6 +70,30 @@ export default function Login() {
             </div>
             <h1 style={{ fontFamily: 'var(--rq-font-heading)', fontSize: '1.3rem', fontWeight: 700 }}>Welcome back</h1>
             <p style={{ color: 'var(--rq-text-secondary)', fontSize: '0.85rem', marginTop: 4 }}>Sign in to your RivicQ dashboard</p>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-lg"
+            onClick={handleGitHubLogin}
+            style={{
+              width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              gap: 10, background: '#24292e', color: '#fff', border: 'none',
+              padding: '12px 20px', borderRadius: 8, cursor: 'pointer',
+              fontSize: '0.9rem', fontWeight: 600,
+            }}
+          >
+            <Github size={20} />
+            Sign in with GitHub
+          </button>
+
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0',
+            color: 'var(--rq-muted)', fontSize: '0.8rem',
+          }}>
+            <div style={{ flex: 1, height: 1, background: 'var(--rq-border)' }} />
+            <span>or continue with email</span>
+            <div style={{ flex: 1, height: 1, background: 'var(--rq-border)' }} />
           </div>
 
           <form onSubmit={handleSubmit}>

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { navItems, NavItem } from '../data/navigation';
 import Logo from './Logo';
-import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight, LogIn } from 'lucide-react';
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -181,7 +181,16 @@ export default function Navbar() {
             );
           })}
 
-          <Link to="/enterprise" className="btn btn-primary btn-sm" style={{ marginLeft: 16 }}>
+          <Link to="/login" style={{
+            padding: '8px 12px', borderRadius: 8, fontSize: '0.85rem',
+            fontFamily: 'var(--rq-font-heading)', fontWeight: 500,
+            color: 'var(--rq-text-secondary)', textDecoration: 'none',
+            transition: 'color 200ms', display: 'flex', alignItems: 'center', gap: 6,
+          }}>
+            <LogIn size={16} />
+            Sign In
+          </Link>
+          <Link to="/enterprise" className="btn btn-primary btn-sm" style={{ marginLeft: 8 }}>
             Talk to Us
             <ArrowRight size={14} />
           </Link>
@@ -274,6 +283,13 @@ export default function Navbar() {
               )}
             </div>
           ))}
+          <Link to="/login" onClick={() => setMobileOpen(false)} style={{
+            display: 'block', padding: '8px 4px', marginTop: 8,
+            color: 'var(--rq-text)', textDecoration: 'none', fontSize: '0.9rem',
+            fontFamily: 'var(--rq-font-heading)', fontWeight: 400,
+          }}>
+            Sign In
+          </Link>
           <Link to="/enterprise" onClick={() => setMobileOpen(false)} className="btn btn-primary" style={{ marginTop: 12, width: '100%' }}>
             Talk to Us <ArrowRight size={16} />
           </Link>
