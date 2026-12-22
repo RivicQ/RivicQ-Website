@@ -13,15 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 65b82770d9eb9d7d58ac89e67581a1a72f7315c2
+          ref: 773e6ad16e62d6d5ecf43d78698c50e4fbe688d9
           persist-credentials: false
       - name: Update dependencies and verify offline email and API behavior
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 65b82770d9eb9d7d58ac89e67581a1a72f7315c2
+          test "$(git rev-parse HEAD)" = 773e6ad16e62d6d5ecf43d78698c50e4fbe688d9
           test ! -e scripts/website.test.mjs
           npm install --package-lock-only --ignore-scripts --no-audit --save-exact nodemailer@11.1.0
+          npm update express qs --package-lock-only --ignore-scripts --no-audit
           npm audit fix --package-lock-only --ignore-scripts --audit-level=high
           npm ci --ignore-scripts --no-audit
           npm audit --audit-level=high
@@ -33,7 +34,7 @@ jobs:
           import nodemailer from 'nodemailer';
           
           test('contact mail is composed offline with a reply address', async () => {
-            const transport = nodemailer.createTransport({ jsonTransport: true });
+            const transport = nodemailer.createTransport({ streamTransport: true, buffer: true });
             const result = await transport.sendMail({
               from: 'sender@example.invalid',
               to: 'inbox@example.invalid',
@@ -41,16 +42,16 @@ jobs:
               subject: 'Test inquiry',
               html: '<p>Offline test</p>',
             });
-            const mail = JSON.parse(result.message);
-            assert.equal(mail.replyTo.value[0].address, 'visitor@example.invalid');
-            assert.equal(mail.html, '<p>Offline test</p>');
+            const mail = result.message.toString('utf8');
+            assert.match(mail, /^Reply-To: visitor@example\.invalid\r?$/im);
+            assert.ok(mail.includes('<p>Offline test</p>'));
           });
           
           test('the server reports health and protects account details', { timeout: 20000 }, async t => {
             const server = spawn(process.execPath, ['server.js'], {
               env: { PATH: process.env.PATH, NODE_ENV: 'test', PORT: '39128', DOTENV_CONFIG_PATH: '/dev/null',
                 SMTP_USER: '', SMTP_PASS: '', GITHUB_CLIENT_ID: '', GITHUB_CLIENT_SECRET: '' },
-              stdio: 'ignore',
+              stdio: ['ignore', 'ignore', 'inherit'],
             });
             t.after(() => { server.kill(); });
             const url = 'http://127.0.0.1:39128';
@@ -71,17 +72,21 @@ jobs:
             assert.equal(data.status, data.checks.build === 'ok' ? 'ok' : 'degraded');
             const account = await fetch(url + '/api/auth/me');
             assert.equal(account.status, 401);
+            for (const path of ['/api/auth/github', '/api/auth/github/callback']) {
+              const response = await fetch(url + path, { redirect: 'manual' });
+              assert.equal(response.status, 503);
+            }
           });
           TEST
           npm pkg set 'scripts.test=node --test scripts/website.test.mjs'
-          ./node_modules/.bin/prettier --write package.json scripts/website.test.mjs
+          ./node_modules/.bin/prettier --write server.js package.json scripts/website.test.mjs
           npm run format:check
           npm run typecheck
           npm run build
           test -s dist/index.html
           npm test
           git diff --check
-          git add package.json package-lock.json scripts/website.test.mjs
+          git add server.js package.json package-lock.json scripts/website.test.mjs
           git diff --cached --stat
           git -c user.name="$GITHUB_ACTOR" -c user.email="$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com" commit -m "fix: update website dependencies and test offline mail and account access"
       - name: Publish only a new review branch
