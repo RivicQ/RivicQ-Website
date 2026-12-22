@@ -75,6 +75,7 @@ test('missing credentials disable login and leave health available', async t => 
   assert.equal(health.status, 200);
   const data = await health.json();
   assert.equal(data.checks.smtp, 'not-configured');
+  assert.equal(data.checks.githubLogin, false);
   assert.equal(data.status, data.checks.build === 'ok' ? 'ok' : 'degraded');
   assert.equal((await request('/api/auth/me')).status, 401);
   for (const path of ['/api/auth/github', '/api/auth/github/callback']) {
@@ -95,6 +96,8 @@ test('GitHub credentials alone do not enable login without signing configuration
 
 test('GitHub login starts and both callbacks reach the SPA login route', async t => {
   const { request } = await startApp(t, { ...loginSettings, JWT_SECRET: 'offline-fixture-only' });
+  const health = await (await request('/api/health')).json();
+  assert.equal(health.checks.githubLogin, true);
   const start = await request('/api/auth/github?redirect=%2Fdashboard');
   assert.equal(start.status, 302);
   const provider = new URL(start.headers.get('location'));
