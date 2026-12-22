@@ -633,7 +633,7 @@ if (githubAuthEnabled) {
   app.get(
     '/api/auth/github/callback',
     passport.authenticate('github', {
-      failureRedirect: `${FRONTEND_ORIGIN}/login?error=auth_failed`,
+      failureRedirect: `${FRONTEND_ORIGIN}/#/login?error=auth_failed`,
       session: false,
     }),
     (req, res) => {
@@ -642,7 +642,7 @@ if (githubAuthEnabled) {
         ? Buffer.from(req.query.state, 'base64').toString('utf8')
         : '/dashboard';
       res.redirect(
-        `${FRONTEND_ORIGIN}/login?token=${token}&redirect=${encodeURIComponent(returnTo)}`
+        `${FRONTEND_ORIGIN}/#/login?token=${token}&redirect=${encodeURIComponent(returnTo)}`
       );
     }
   );
