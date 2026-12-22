@@ -64,30 +64,36 @@ for (const env of REQUIRED_ENV_VARS) {
  */
 const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID || '';
 const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET || '';
-const GITHUB_CALLBACK_URL = process.env.GITHUB_CALLBACK_URL || 'http://localhost:3000/api/auth/github/callback';
+const GITHUB_CALLBACK_URL =
+  process.env.GITHUB_CALLBACK_URL || 'http://localhost:3000/api/auth/github/callback';
 const JWT_SECRET = process.env.JWT_SECRET || 'rivicq-dev-jwt-secret-change-in-production';
 
-passport.use(new GitHubStrategy({
-  clientID: GITHUB_CLIENT_ID,
-  clientSecret: GITHUB_CLIENT_SECRET,
-  callbackURL: GITHUB_CALLBACK_URL,
-}, (accessToken, refreshToken, profile, done) => {
-  const user = {
-    id: profile.id,
-    username: profile.username,
-    displayName: profile.displayName,
-    avatarUrl: profile._json?.avatar_url,
-    email: profile._json?.email,
-    profileUrl: profile.profileUrl,
-  };
-  return done(null, user);
-}));
+passport.use(
+  new GitHubStrategy(
+    {
+      clientID: GITHUB_CLIENT_ID,
+      clientSecret: GITHUB_CLIENT_SECRET,
+      callbackURL: GITHUB_CALLBACK_URL,
+    },
+    (accessToken, refreshToken, profile, done) => {
+      const user = {
+        id: profile.id,
+        username: profile.username,
+        displayName: profile.displayName,
+        avatarUrl: profile._json?.avatar_url,
+        email: profile._json?.email,
+        profileUrl: profile.profileUrl,
+      };
+      return done(null, user);
+    }
+  )
+);
 
 passport.serializeUser((user, done) => done(null, user));
 passport.deserializeUser((user, done) => done(null, user));
 
-const signToken = (user) => jwt.sign({ user }, JWT_SECRET, { expiresIn: '7d' });
-const verifyToken = (token) => jwt.verify(token, JWT_SECRET);
+const signToken = user => jwt.sign({ user }, JWT_SECRET, { expiresIn: '7d' });
+const verifyToken = token => jwt.verify(token, JWT_SECRET);
 
 const authMiddleware = (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -103,9 +109,10 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-const FRONTEND_ORIGIN = process.env.NODE_ENV === 'production'
-  ? (process.env.CORS_ORIGIN || 'https://rivicq.de').split(',')[0].trim()
-  : 'http://localhost:5173';
+const FRONTEND_ORIGIN =
+  process.env.NODE_ENV === 'production'
+    ? (process.env.CORS_ORIGIN || 'https://rivicq.de').split(',')[0].trim()
+    : 'http://localhost:5173';
 
 /**
  * ====================================================================
@@ -131,12 +138,13 @@ if (smtpConfigured) {
   });
 
   if (process.env.NODE_ENV === 'production') {
-    transporter.verify()
+    transporter
+      .verify()
       .then(() => {
         smtpVerified = true;
         console.log('[SMTP] Connection verified successfully');
       })
-      .catch((err) => {
+      .catch(err => {
         console.error(`[SMTP] Verification failed: ${err.message}`);
         console.error('[SMTP] Emails will be logged locally only');
       });
@@ -154,21 +162,33 @@ if (smtpConfigured) {
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(helmet({
-  contentSecurityPolicy: false,
-  crossOriginEmbedderPolicy: false,
-}));
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+  })
+);
 
 const corsOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',').map(o => o.trim())
-  : ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:5174', 'http://localhost:8080', 'http://localhost:9090', 'https://rivicq.de', 'https://www.rivicq.de'];
+  : [
+      'http://localhost:3000',
+      'http://localhost:5173',
+      'http://localhost:5174',
+      'http://localhost:8080',
+      'http://localhost:9090',
+      'https://rivicq.de',
+      'https://www.rivicq.de',
+    ];
 
-app.use(cors({
-  origin: corsOrigins,
-  methods: ['GET', 'POST'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: corsOrigins,
+    methods: ['GET', 'POST'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+  })
+);
 
 const csrfCheck = (req, res, next) => {
   if (['POST', 'PUT', 'DELETE', 'PATCH'].includes(req.method)) {
@@ -186,31 +206,37 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 
 /* ── API Proxies ──────────────────────────────────────────────── */
-app.use('/api/cryptobom', createProxyMiddleware({
-  target: CRYPTOBOM_API_TARGET,
-  changeOrigin: true,
-  pathRewrite: { '^/api/cryptobom': '' },
-  on: {
-    proxyReq: (proxyReq) => {
-      if (!proxyReq.getHeader('host')) {
-        proxyReq.setHeader('host', new URL(CRYPTOBOM_API_TARGET).host);
-      }
+app.use(
+  '/api/cryptobom',
+  createProxyMiddleware({
+    target: CRYPTOBOM_API_TARGET,
+    changeOrigin: true,
+    pathRewrite: { '^/api/cryptobom': '' },
+    on: {
+      proxyReq: proxyReq => {
+        if (!proxyReq.getHeader('host')) {
+          proxyReq.setHeader('host', new URL(CRYPTOBOM_API_TARGET).host);
+        }
+      },
     },
-  },
-}));
+  })
+);
 
-app.use('/api/zkp', createProxyMiddleware({
-  target: ZKP_API_TARGET,
-  changeOrigin: true,
-  pathRewrite: { '^/api/zkp': '' },
-  on: {
-    proxyReq: (proxyReq) => {
-      if (!proxyReq.getHeader('host')) {
-        proxyReq.setHeader('host', new URL(ZKP_API_TARGET).host);
-      }
+app.use(
+  '/api/zkp',
+  createProxyMiddleware({
+    target: ZKP_API_TARGET,
+    changeOrigin: true,
+    pathRewrite: { '^/api/zkp': '' },
+    on: {
+      proxyReq: proxyReq => {
+        if (!proxyReq.getHeader('host')) {
+          proxyReq.setHeader('host', new URL(ZKP_API_TARGET).host);
+        }
+      },
     },
-  },
-}));
+  })
+);
 
 app.use(express.static(distDir, { dotfiles: 'allow' }));
 
@@ -272,14 +298,14 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_REGEX = /^[a-zA-Z\s\-'.,()]+$/;
 const SANITIZE_REGEX = /<[^>]*>|javascript:|data:|on\w+=/gi;
 
-const sanitize = (value) => {
+const sanitize = value => {
   if (typeof value !== 'string') return value;
   return value.replace(SANITIZE_REGEX, '').trim();
 };
 
-const validateEmail = (email) => EMAIL_REGEX.test(email);
+const validateEmail = email => EMAIL_REGEX.test(email);
 
-const validateInquiryPayload = (payload) => {
+const validateInquiryPayload = payload => {
   const errors = [];
 
   if (!payload.name || typeof payload.name !== 'string' || payload.name.trim().length < 2) {
@@ -322,7 +348,7 @@ const validateInquiryPayload = (payload) => {
  */
 const MAX_LEADS_PER_FILE = 10000;
 
-const persistLead = (leadData) => {
+const persistLead = leadData => {
   const leadsDir = path.join(__dirname, 'data');
   if (!fs.existsSync(leadsDir)) {
     fs.mkdirSync(leadsDir, { recursive: true });
@@ -365,8 +391,19 @@ app.post('/api/contact', rateLimitMiddleware, csrfCheck, async (req, res) => {
   }
 
   const {
-    type, subject, product, interest, product_interest,
-    name, email, company, role, message, timeline, documentType, organization,
+    type,
+    subject,
+    product,
+    interest,
+    product_interest,
+    name,
+    email,
+    company,
+    role,
+    message,
+    timeline,
+    documentType,
+    organization,
   } = req.body;
   const timestamp = new Date().toISOString();
 
@@ -412,14 +449,14 @@ app.post('/api/contact', rateLimitMiddleware, csrfCheck, async (req, res) => {
     'beta-signup': 'Beta Signup Request',
     'demo-request': 'Dashboard Demo Request',
     'pitch-deck': 'Pitch Deck/Whitepaper Request',
-    'general': 'General Inquiry',
+    general: 'General Inquiry',
     'Encryption Beta Signup': 'Beta Signup Request',
     'Enterprise Inquiry': 'Enterprise Inquiry',
     'Investor Interest — Pre-Seed / Seed Round': 'Investor Interest',
     'Partnership Inquiry': 'Partnership Inquiry',
     'CSPM+QBOM Pilot Request': 'Pilot Program Request',
     'Investor Relations': 'Investor Interest',
-    'Partnership': 'Partnership Inquiry',
+    Partnership: 'Partnership Inquiry',
     'Pilot Program': 'Pilot Program Request',
     'Enterprise Encryption Suite': 'Enterprise Encryption Suite',
     'CSPM Scanner': 'CSPM Scanner',
@@ -429,7 +466,7 @@ app.post('/api/contact', rateLimitMiddleware, csrfCheck, async (req, res) => {
     'Developer SDK': 'Developer SDK',
   };
 
-  const escapeHtml = (str) => {
+  const escapeHtml = str => {
     if (!str) return '';
     return str
       .replace(/&/g, '&amp;')
@@ -450,34 +487,62 @@ app.post('/api/contact', rateLimitMiddleware, csrfCheck, async (req, res) => {
         <td style="padding:8px;font-weight:bold;color:#374151">Email:</td>
         <td style="padding:8px"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td>
       </tr>
-      ${sanitizedProduct ? `<tr style="border-bottom:1px solid #e5e7eb">
+      ${
+        sanitizedProduct
+          ? `<tr style="border-bottom:1px solid #e5e7eb">
         <td style="padding:8px;font-weight:bold;color:#374151">Product:</td>
         <td style="padding:8px">${escapeHtml(sanitizedProduct)}</td>
-      </tr>` : ''}
-      ${interest ? `<tr style="border-bottom:1px solid #e5e7eb">
+      </tr>`
+          : ''
+      }
+      ${
+        interest
+          ? `<tr style="border-bottom:1px solid #e5e7eb">
         <td style="padding:8px;font-weight:bold;color:#374151">Interest:</td>
         <td style="padding:8px">${escapeHtml(interest)}</td>
-      </tr>` : ''}
-      ${sanitizedCompany ? `<tr style="border-bottom:1px solid #e5e7eb">
+      </tr>`
+          : ''
+      }
+      ${
+        sanitizedCompany
+          ? `<tr style="border-bottom:1px solid #e5e7eb">
         <td style="padding:8px;font-weight:bold;color:#374151">Company:</td>
         <td style="padding:8px">${escapeHtml(sanitizedCompany)}</td>
-      </tr>` : ''}
-      ${sanitizedRole ? `<tr style="border-bottom:1px solid #e5e7eb">
+      </tr>`
+          : ''
+      }
+      ${
+        sanitizedRole
+          ? `<tr style="border-bottom:1px solid #e5e7eb">
         <td style="padding:8px;font-weight:bold;color:#374151">Role:</td>
         <td style="padding:8px">${escapeHtml(sanitizedRole)}</td>
-      </tr>` : ''}
-      ${timeline ? `<tr style="border-bottom:1px solid #e5e7eb">
+      </tr>`
+          : ''
+      }
+      ${
+        timeline
+          ? `<tr style="border-bottom:1px solid #e5e7eb">
         <td style="padding:8px;font-weight:bold;color:#374151">Timeline:</td>
         <td style="padding:8px">${escapeHtml(timeline)}</td>
-      </tr>` : ''}
-      ${organization ? `<tr style="border-bottom:1px solid #e5e7eb">
+      </tr>`
+          : ''
+      }
+      ${
+        organization
+          ? `<tr style="border-bottom:1px solid #e5e7eb">
         <td style="padding:8px;font-weight:bold;color:#374151">Organization:</td>
         <td style="padding:8px">${escapeHtml(organization)}</td>
-      </tr>` : ''}
-      ${documentType ? `<tr style="border-bottom:1px solid #e5e7eb">
+      </tr>`
+          : ''
+      }
+      ${
+        documentType
+          ? `<tr style="border-bottom:1px solid #e5e7eb">
         <td style="padding:8px;font-weight:bold;color:#374151">Document:</td>
         <td style="padding:8px">${escapeHtml(documentType)}</td>
-      </tr>` : ''}
+      </tr>`
+          : ''
+      }
     </table>
     <h3 style="margin-top:20px;color:#374151">Message:</h3>
     <p style="background:#f9fafb;padding:16px;border-radius:8px">${escapeHtml(sanitizedMessage) || 'N/A'}</p>
@@ -561,7 +626,8 @@ app.get('/api/auth/github', (req, res, next) => {
   passport.authenticate('github', { scope: ['user:email'], state })(req, res, next);
 });
 
-app.get('/api/auth/github/callback',
+app.get(
+  '/api/auth/github/callback',
   passport.authenticate('github', {
     failureRedirect: `${FRONTEND_ORIGIN}/login?error=auth_failed`,
     session: false,
@@ -571,7 +637,9 @@ app.get('/api/auth/github/callback',
     const returnTo = req.query.state
       ? Buffer.from(req.query.state, 'base64').toString('utf8')
       : '/dashboard';
-    res.redirect(`${FRONTEND_ORIGIN}/login?token=${token}&redirect=${encodeURIComponent(returnTo)}`);
+    res.redirect(
+      `${FRONTEND_ORIGIN}/login?token=${token}&redirect=${encodeURIComponent(returnTo)}`
+    );
   }
 );
 
@@ -630,10 +698,14 @@ app.listen(port, () => {
   console.log(`║   Port:     ${String(port).padEnd(28)}║`);
   console.log(`║   Env:      ${(process.env.NODE_ENV || 'development').padEnd(28)}║`);
   console.log(`║   SMTP:     ${(smtpConfigured ? 'configured' : 'not configured').padEnd(28)}║`);
-  console.log(`║   Build:    ${(fs.existsSync(distIndexFile) ? 'found' : 'not found (dev mode)').padEnd(28)}║`);
-  console.log(`║   Platform: ${(fs.existsSync(platformIndexFile) ? 'deployed' : 'not built').padEnd(28)}║`);
-  console.log(`║   CryptoBOM:${(CRYPTOBOM_API_TARGET).padEnd(28)}║`);
-  console.log(`║   ZKP:      ${(ZKP_API_TARGET).padEnd(28)}║`);
+  console.log(
+    `║   Build:    ${(fs.existsSync(distIndexFile) ? 'found' : 'not found (dev mode)').padEnd(28)}║`
+  );
+  console.log(
+    `║   Platform: ${(fs.existsSync(platformIndexFile) ? 'deployed' : 'not built').padEnd(28)}║`
+  );
+  console.log(`║   CryptoBOM:${CRYPTOBOM_API_TARGET.padEnd(28)}║`);
+  console.log(`║   ZKP:      ${ZKP_API_TARGET.padEnd(28)}║`);
   console.log(`╚══════════════════════════════════════════╝\n`);
 });
 

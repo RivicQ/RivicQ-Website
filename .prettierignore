@@ -1,0 +1,4 @@
+# Generated platform build output
+/platform/static/
+/platform/asset-manifest.json
+/platform/index.html

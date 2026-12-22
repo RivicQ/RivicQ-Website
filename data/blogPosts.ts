@@ -22,7 +22,8 @@ const postsRaw = [
   {
     id: 'harvest-now-decrypt-later',
     title: 'Harvest Now, Decrypt Later: The Quantum Threat Already Underway',
-    excerpt: 'Nation-state actors are already harvesting encrypted data today, waiting for quantum computers capable of breaking current cryptography. Learn why your data may already be compromised and how to prepare for post-quantum migration.',
+    excerpt:
+      'Nation-state actors are already harvesting encrypted data today, waiting for quantum computers capable of breaking current cryptography. Learn why your data may already be compromised and how to prepare for post-quantum migration.',
     date: '2026-03-28',
     author: 'Revan Sai Ande',
     category: 'quantum',
@@ -36,12 +37,13 @@ The timeline for quantum advantage in cryptanalysis is uncertain but narrowing. 
 
 NIST has already standardized three post-quantum cryptographic algorithms — ML-KEM, ML-DSA, and SLH-DSA — providing a clear migration path. Organizations should begin cryptographic inventory and risk assessment now, prioritizing systems that handle long-lived secrets. The transition to post-quantum cryptography is measured in years, and early adopters will have a significant security advantage.
 
-The cost of inaction is simple: data harvested today will be readable tomorrow. Organizations that delay PQC migration are effectively storing their secrets in plain text for future adversaries. The time to act is now — before quantum computers make the decision for you.`
+The cost of inaction is simple: data harvested today will be readable tomorrow. Organizations that delay PQC migration are effectively storing their secrets in plain text for future adversaries. The time to act is now — before quantum computers make the decision for you.`,
   },
   {
     id: 'nist-pqc-standards-2024',
     title: 'NIST Post-Quantum Cryptography Standards: A Complete Guide for 2026',
-    excerpt: 'The finalization of ML-KEM, ML-DSA, and SLH-DSA marks a turning point in cryptographic infrastructure. This guide covers what enterprises need to know about transitioning to NIST-approved PQC algorithms.',
+    excerpt:
+      'The finalization of ML-KEM, ML-DSA, and SLH-DSA marks a turning point in cryptographic infrastructure. This guide covers what enterprises need to know about transitioning to NIST-approved PQC algorithms.',
     date: '2026-03-21',
     author: 'Revan Sai Ande',
     category: 'quantum',
@@ -55,12 +57,13 @@ SLH-DSA, an evolution of SPHINCS+, takes a different approach using hash-based s
 
 Enterprises should begin their PQC transition immediately with a discovery phase: inventory all cryptographic assets, identify systems that use RSA and ECDH, and prioritize those handling long-lived sensitive data. The migration should follow a phased approach: pilot with low-risk internal systems, validate interoperability, then expand to customer-facing services.
 
-The transition timeline is measured in years. Hybrid certificate schemes combining classical and PQC algorithms allow gradual migration without breaking existing infrastructure. Organizations that start their inventory and planning today will be well-positioned as regulatory requirements and industry standards evolve to mandate PQC adoption.`
+The transition timeline is measured in years. Hybrid certificate schemes combining classical and PQC algorithms allow gradual migration without breaking existing infrastructure. Organizations that start their inventory and planning today will be well-positioned as regulatory requirements and industry standards evolve to mandate PQC adoption.`,
   },
   {
     id: 'llm-security-owasp-top-10',
     title: 'OWASP Top 10 for LLM Applications: Critical Vulnerabilities in 2026',
-    excerpt: 'As LLM adoption accelerates, new attack vectors emerge. From prompt injection to data leakage, this comprehensive analysis covers the most critical security risks in generative AI deployments.',
+    excerpt:
+      'As LLM adoption accelerates, new attack vectors emerge. From prompt injection to data leakage, this comprehensive analysis covers the most critical security risks in generative AI deployments.',
     date: '2026-03-18',
     author: 'Pratik Rughe',
     category: 'ai',
@@ -74,12 +77,13 @@ Training data poisoning represents a supply-chain-level threat. Attackers who ca
 
 Excessive agency is a systemic risk: LLMs given access to tools, databases, or APIs without proper boundaries can take actions far beyond their intended scope. The 2025 Modus Operandi incident demonstrated how an AI agent with email access was manipulated into forwarding confidential files. Principle of least privilege applies to AI agents just as it does to human operators.
 
-Defending LLM applications requires a defense-in-depth approach: input validation and sanitization, output filtering, strict tool permissions, human-in-the-loop approval for sensitive actions, and continuous monitoring for anomalous behavior. As LLM adoption accelerates, organizations that invest in AI security architecture today will avoid the remediation costs that inevitably follow incidents.`
+Defending LLM applications requires a defense-in-depth approach: input validation and sanitization, output filtering, strict tool permissions, human-in-the-loop approval for sensitive actions, and continuous monitoring for anomalous behavior. As LLM adoption accelerates, organizations that invest in AI security architecture today will avoid the remediation costs that inevitably follow incidents.`,
   },
   {
     id: 'ai-supply-chain-security',
     title: 'Securing the AI Supply Chain: Model Poisoning and Training Data Attacks',
-    excerpt: 'Your AI model is only as secure as its training data. Explore the emerging threat landscape of supply chain attacks targeting machine learning pipelines, including techniques for detection and prevention.',
+    excerpt:
+      'Your AI model is only as secure as its training data. Explore the emerging threat landscape of supply chain attacks targeting machine learning pipelines, including techniques for detection and prevention.',
     date: '2026-03-14',
     author: 'Pratik Rughe',
     category: 'ai',
@@ -93,12 +97,13 @@ Compromised model registries represent another critical vector. Organizations do
 
 Defending the AI supply chain requires a multi-layered approach: data provenance tracking with cryptographically signed sources, reproducible training pipelines, model validation through adversarial testing, continuous monitoring for concept drift and anomalous behavior, and strict access controls on model registries. Organizations should treat downloaded models with the same suspicion as third-party binary dependencies.
 
-Regulatory frameworks are beginning to address AI supply chain security. The EU AI Act requires foundation model providers to document training data sources and implement risk management. The NIST AI Risk Management Framework provides guidelines for secure model development and deployment. Organizations that build robust AI supply chain practices today will be ahead of both threats and regulations.`
+Regulatory frameworks are beginning to address AI supply chain security. The EU AI Act requires foundation model providers to document training data sources and implement risk management. The NIST AI Risk Management Framework provides guidelines for secure model development and deployment. Organizations that build robust AI supply chain practices today will be ahead of both threats and regulations.`,
   },
   {
     id: 'hardware-security-module-hsm',
     title: 'Hardware Security Modules: The Last Line of Defense for Cryptographic Keys',
-    excerpt: 'HSMs provide tamper-resistant key storage and cryptographic operations. This deep dive covers FIPS 140-3 certification requirements, deployment architectures, and integration with cloud-native environments.',
+    excerpt:
+      'HSMs provide tamper-resistant key storage and cryptographic operations. This deep dive covers FIPS 140-3 certification requirements, deployment architectures, and integration with cloud-native environments.',
     date: '2026-03-10',
     author: 'Aya Boyendra',
     category: 'hardware',
@@ -112,12 +117,13 @@ API-driven key management has transformed HSM integration. Standards like PKCS#1
 
 The most common HSM use cases include TLS/SSL private key protection, code signing, certificate authority operations, database encryption key management, and payment card industry (PCI) key management. In post-quantum migration scenarios, HSMs play a crucial role because they can be updated with new algorithms without exposing keys — the hardware provides the isolation needed for safe cryptographic transitions.
 
-When selecting an HSM, organizations should evaluate performance (operations per second), API compatibility, key capacity, high-availability configuration options, and the provider's track record in cryptographic standards compliance. For most enterprises, cloud HSM services offer the best balance of security, cost, and operational simplicity.`
+When selecting an HSM, organizations should evaluate performance (operations per second), API compatibility, key capacity, high-availability configuration options, and the provider's track record in cryptographic standards compliance. For most enterprises, cloud HSM services offer the best balance of security, cost, and operational simplicity.`,
   },
   {
     id: 'side-channel-attacks-quantum',
     title: 'Side-Channel Attacks in the Quantum Era: Timing, Power, and Electromagnetic Analysis',
-    excerpt: 'Side-channel attacks remain effective against both classical and quantum implementations. Learn about differential power analysis, timing attacks, and countermeasures for hardware security.',
+    excerpt:
+      'Side-channel attacks remain effective against both classical and quantum implementations. Learn about differential power analysis, timing attacks, and countermeasures for hardware security.',
     date: '2026-03-05',
     author: 'Aya Boyendra',
     category: 'hardware',
@@ -131,12 +137,13 @@ Electromagnetic (EM) emission analysis captures the EM field radiated by a devic
 
 Countermeasures against side-channel attacks operate at multiple levels. At the algorithm level, constant-time implementations ensure that execution paths are independent of secret data. At the hardware level, noise injection, randomized clock frequencies, and physical shielding make signal extraction more difficult. At the system level, limiting the number of operations performed with the same key and implementing key rotation policies reduce the data available for statistical analysis.
 
-For post-quantum cryptography, side-channel resistance is an active research area. Lattice-based algorithms like ML-KEM and ML-DSA have different side-channel profiles compared to RSA and ECDH. Implementing these algorithms securely requires careful attention to constant-time properties, memory access patterns, and the physical characteristics of the deployment hardware.`
+For post-quantum cryptography, side-channel resistance is an active research area. Lattice-based algorithms like ML-KEM and ML-DSA have different side-channel profiles compared to RSA and ECDH. Implementing these algorithms securely requires careful attention to constant-time properties, memory access patterns, and the physical characteristics of the deployment hardware.`,
   },
   {
     id: 'cbom-cryptographic-bill-of-materials',
     title: 'Cryptographic Bill of Materials: The New Standard for Security Visibility',
-    excerpt: 'Just as SBOM transformed software supply chain security, CSPM is emerging as essential for cryptographic asset management. Understand the framework, tools, and regulatory requirements.',
+    excerpt:
+      'Just as SBOM transformed software supply chain security, CSPM is emerging as essential for cryptographic asset management. Understand the framework, tools, and regulatory requirements.',
 
     content: `A Cryptographic Security Posture Management (CSPM) scan catalogs every cryptographic algorithm, key, certificate, and protocol across an organization. It extends the proven Software Bill of Materials (SBOM) concept into the cryptographic domain, providing the visibility needed for vulnerability assessment, compliance reporting, and migration planning.
 
@@ -148,12 +155,13 @@ CSPM adoption directly enables PQC migration planning. Without an accurate inven
 
 Implementing CSPM requires both tooling and process. Automated discovery tools scan network infrastructure, code repositories, certificate stores, and hardware security modules to build the initial inventory. Ongoing maintenance requires integration with change management processes — every cryptographic change should update the CSPM. Modern platforms like RivicQ's Cryptography Management Dashboard provide continuous CSPM generation and monitoring.
 
-The business case for CSPM is straightforward: you cannot manage what you cannot measure. Organizations with comprehensive CSPM visibility respond to cryptographic incidents faster, pass audits with less effort, and execute migrations more efficiently. As cryptographic complexity continues to increase, CSPM is evolving from a best practice to a business necessity.`
+The business case for CSPM is straightforward: you cannot manage what you cannot measure. Organizations with comprehensive CSPM visibility respond to cryptographic incidents faster, pass audits with less effort, and execute migrations more efficiently. As cryptographic complexity continues to increase, CSPM is evolving from a best practice to a business necessity.`,
   },
   {
     id: 'dora-compliance-pqc',
     title: 'DORA Compliance and Post-Quantum Cryptography: Financial Sector Requirements',
-    excerpt: 'The EU Digital Operational Resilience Act mandates cryptographic agility. This guide maps DORA requirements to PQC migration strategies for financial institutions operating in Europe.',
+    excerpt:
+      'The EU Digital Operational Resilience Act mandates cryptographic agility. This guide maps DORA requirements to PQC migration strategies for financial institutions operating in Europe.',
     date: '2026-02-22',
     author: 'Danush Reddy Mutyala',
     category: 'compliance',
@@ -167,12 +175,13 @@ DORA's ICT risk management requirements directly intersect with PQC migration. I
 
 Timeline pressure is building. While DORA was enacted in January 2025, the European Supervisory Authorities (ESAs) are expected to issue additional guidelines on cryptographic requirements, potentially including specific timelines for PQC adoption. Financial institutions that delay PQC migration risk both regulatory action and the accumulation of harvest-now-decrypt-later exposure on financial data that must remain confidential for decades.
 
-The strategic approach is clear: treat DORA compliance and PQC migration as a unified program. Both require cryptographic inventory, risk assessment, agile key management, and documented procedures. By aligning these initiatives, financial institutions can achieve regulatory compliance while simultaneously building the cryptographic infrastructure needed for the quantum era.`
+The strategic approach is clear: treat DORA compliance and PQC migration as a unified program. Both require cryptographic inventory, risk assessment, agile key management, and documented procedures. By aligning these initiatives, financial institutions can achieve regulatory compliance while simultaneously building the cryptographic infrastructure needed for the quantum era.`,
   },
   {
     id: 'enterprise-crypto-agility',
     title: 'Enterprise Cryptographic Agility: Building Infrastructure for the Post-Quantum Future',
-    excerpt: 'Cryptographic agility — the ability to rapidly replace algorithms — is now a business necessity. Architecture patterns and implementation strategies for enterprise-wide cryptographic modernization.',
+    excerpt:
+      'Cryptographic agility — the ability to rapidly replace algorithms — is now a business necessity. Architecture patterns and implementation strategies for enterprise-wide cryptographic modernization.',
     date: '2026-02-15',
     author: 'Revan Sai Ande',
     category: 'enterprise',
@@ -188,12 +197,13 @@ The role of cryptographic discovery and inventory cannot be overstated. Organiza
 
 Cloud-native architectures offer inherent advantages for cryptographic agility. Managed services like AWS KMS, Azure Key Vault, and Google Cloud KMS abstract the underlying cryptographic implementation, enabling algorithm updates by the cloud provider. However, organizations must verify that their cloud provider supports the required PQC algorithms and has a documented migration timeline.
 
-Cryptographic agility requires organizational commitment as much as technical architecture. It demands cross-functional collaboration between security, infrastructure, application development, and compliance teams. The ROI is compelling: organizations that invest in cryptographic agility reduce migration costs by 60-80% compared to those that address each algorithm deprecation as a separate crisis.`
+Cryptographic agility requires organizational commitment as much as technical architecture. It demands cross-functional collaboration between security, infrastructure, application development, and compliance teams. The ROI is compelling: organizations that invest in cryptographic agility reduce migration costs by 60-80% compared to those that address each algorithm deprecation as a separate crisis.`,
   },
   {
     id: 'zero-trust-architecture',
     title: 'Zero Trust Architecture: Implementing Beyond the Perimeter in 2026',
-    excerpt: 'The perimeter is dead. Zero trust principles — never trust, always verify — are essential for modern security. A practical guide to implementation, from identity to data-level controls.',
+    excerpt:
+      'The perimeter is dead. Zero trust principles — never trust, always verify — are essential for modern security. A practical guide to implementation, from identity to data-level controls.',
     date: '2026-02-10',
     author: 'Sai Ram Chandra Reddy',
     category: 'enterprise',
@@ -209,12 +219,13 @@ Data-level controls represent the most mature Zero Trust implementation. Encrypt
 
 Implementing Zero Trust is a journey, not a project. The recommended approach starts with identifying the most critical data and systems (the "protect surface"), then building access policies around those resources. From there, organizations expand coverage outward while continuously measuring and improving their security posture. Tools like RivicQ's security analytics platform provide the visibility needed to validate Zero Trust controls and identify gaps.
 
-The business case for Zero Trust has never been stronger. With the average data breach costing $4.88 million in 2026 and regulatory penalties for data protection failures increasing worldwide, Zero Trust implementation delivers measurable risk reduction and compliance benefits.`
+The business case for Zero Trust has never been stronger. With the average data breach costing $4.88 million in 2026 and regulatory penalties for data protection failures increasing worldwide, Zero Trust implementation delivers measurable risk reduction and compliance benefits.`,
   },
   {
     id: 'smart-contract-auditing',
     title: 'Smart Contract Security: From Audit to Automated Verification',
-    excerpt: 'DeFi exploits continue to drain millions. This comprehensive guide covers smart contract auditing methodologies, formal verification, and integration of security into development pipelines.',
+    excerpt:
+      'DeFi exploits continue to drain millions. This comprehensive guide covers smart contract auditing methodologies, formal verification, and integration of security into development pipelines.',
     date: '2026-02-05',
     author: 'Revan Sai Ande',
     category: 'blockchain',
@@ -228,12 +239,13 @@ Access control flaws have become the most common critical vulnerability in smart
 
 Formal verification is increasingly essential for high-value protocols. Unlike testing, which proves the presence of bugs but not their absence, formal verification mathematically proves that a contract satisfies its specification. Tools like Certora, Scribble, and the K Framework enable teams to verify complex invariants and ensure that upgrade mechanisms, token economics, and access controls behave correctly under all conditions.
 
-Runtime monitoring and incident response complete the security stack. Automated monitoring systems detect suspicious transactions in real-time, enabling protocol pauses within seconds of an exploit. Circuit breakers, emergency pause mechanisms, and gradual withdrawal limits provide safety valves. The most resilient protocols combine rigorous pre-deployment auditing with post-deployment monitoring and well-practiced incident response procedures.`
+Runtime monitoring and incident response complete the security stack. Automated monitoring systems detect suspicious transactions in real-time, enabling protocol pauses within seconds of an exploit. Circuit breakers, emergency pause mechanisms, and gradual withdrawal limits provide safety valves. The most resilient protocols combine rigorous pre-deployment auditing with post-deployment monitoring and well-practiced incident response procedures.`,
   },
   {
     id: 'zkp-blockchain-privacy',
     title: 'Zero-Knowledge Proofs: Enabling Privacy-Preserving Blockchain Transactions',
-    excerpt: 'ZK-SNARKs and ZK-STARKs are revolutionizing blockchain privacy. Technical deep dive into cryptographic primitives, implementation challenges, and real-world applications.',
+    excerpt:
+      'ZK-SNARKs and ZK-STARKs are revolutionizing blockchain privacy. Technical deep dive into cryptographic primitives, implementation challenges, and real-world applications.',
     date: '2026-01-30',
     author: 'Revan Sai Ande',
     category: 'blockchain',
@@ -247,12 +259,13 @@ The most prominent blockchain application of ZKPs is zk-rollups, a Layer 2 scali
 
 Privacy-preserving transactions are another critical application. Protocols like Aztec Network use ZKPs to enable private DeFi interactions where the amounts, asset types, and counterparties are hidden from public view. Tornado Cash demonstrated the technical feasibility but also highlighted the regulatory challenges that privacy protocols face.
 
-Beyond blockchain, ZKPs are finding applications in identity verification (proving you are over 18 without revealing your birth date), credential validation, and secure computation. As proving systems become more efficient and developer tooling matures, ZKPs will increasingly become a standard tool in the cryptographic toolkit. Organizations exploring ZKP adoption should evaluate proving system performance, security assumptions, and regulatory implications for their specific use case.`
+Beyond blockchain, ZKPs are finding applications in identity verification (proving you are over 18 without revealing your birth date), credential validation, and secure computation. As proving systems become more efficient and developer tooling matures, ZKPs will increasingly become a standard tool in the cryptographic toolkit. Organizations exploring ZKP adoption should evaluate proving system performance, security assumptions, and regulatory implications for their specific use case.`,
   },
   {
     id: 'ransomware-evolution-2026',
     title: 'Ransomware Evolution: How Attack Patterns Have Changed in 2026',
-    excerpt: 'Ransomware-as-a-Service has professionalized cyber extortion. Analysis of current threat actor tactics, double-extortion strategies, and defense mechanisms that work.',
+    excerpt:
+      'Ransomware-as-a-Service has professionalized cyber extortion. Analysis of current threat actor tactics, double-extortion strategies, and defense mechanisms that work.',
     date: '2026-01-25',
     author: 'Sai Ram Chandra Reddy',
     category: 'cybersecurity',
@@ -266,12 +279,13 @@ Initial access vectors have shifted. While phishing remains the most common entr
 
 Defense requires a layered strategy. Prevention focuses on patch management, phishing-resistant authentication, and attack surface reduction. Detection employs endpoint detection and response (EDR) tools, network traffic analysis, and behavioral anomaly detection. Resilience emphasizes immutable backups, offline recovery environments, and tested incident response procedures. Cyber insurance has become essential, but insurers increasingly require proof of basic security controls.
 
-Regulatory pressure is intensifying. Ransomware payments may be prohibited under emerging sanctions frameworks, and mandatory breach notification laws require timely disclosure of incidents. Organizations should prepare for a regulatory environment where paying ransoms carries legal risk and non-disclosure is not an option. The most effective long-term strategy is building systems that can survive a ransomware attack without paying.`
+Regulatory pressure is intensifying. Ransomware payments may be prohibited under emerging sanctions frameworks, and mandatory breach notification laws require timely disclosure of incidents. Organizations should prepare for a regulatory environment where paying ransoms carries legal risk and non-disclosure is not an option. The most effective long-term strategy is building systems that can survive a ransomware attack without paying.`,
   },
   {
     id: 'supply-chain-security',
     title: 'Software Supply Chain Security: Lessons from Recent High-Profile Attacks',
-    excerpt: 'From SolarWinds to XZ Utils, supply chain attacks have reshaped the threat landscape. Effective controls, SBOM implementation, and build pipeline hardening strategies.',
+    excerpt:
+      'From SolarWinds to XZ Utils, supply chain attacks have reshaped the threat landscape. Effective controls, SBOM implementation, and build pipeline hardening strategies.',
     date: '2026-01-20',
     author: 'Pratik Rughe',
     category: 'cybersecurity',
@@ -285,7 +299,7 @@ Both incidents highlight fundamental vulnerabilities in how we consume software.
 
 Build pipeline security is now recognized as a critical control. Hardening the CI/CD pipeline requires multi-factor authentication for all pipeline access, signed commits, artifact signing, immutable build logs, and isolation between build environments. The "never trust the build server" principle means that even if an attacker compromises the build system, they should not be able to inject malicious code without detection.
 
-The regulatory landscape is evolving rapidly. Executive Order 14028 in the US mandates SBOM requirements for software sold to the government. The EU Cyber Resilience Act will require security assessments for products with digital elements. Organizations that invest in supply chain security today — through SBOM generation, dependency scanning, build pipeline hardening, and incident response planning — will be well-positioned for both security and compliance.`
+The regulatory landscape is evolving rapidly. Executive Order 14028 in the US mandates SBOM requirements for software sold to the government. The EU Cyber Resilience Act will require security assessments for products with digital elements. Organizations that invest in supply chain security today — through SBOM generation, dependency scanning, build pipeline hardening, and incident response planning — will be well-positioned for both security and compliance.`,
   },
 ];
 
