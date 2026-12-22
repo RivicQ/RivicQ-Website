@@ -604,6 +604,7 @@ app.get('/api/health', (req, res) => {
       platform: platformExists ? 'built' : 'not-built',
       cryptobom: CRYPTOBOM_API_TARGET,
       zkp: ZKP_API_TARGET,
+      githubLogin: githubAuthEnabled,
       smtp: smtpConfigured ? (smtpVerified ? 'verified' : 'configured') : 'not-configured',
       rateLimitEntries: rateLimitMap.size,
     },
