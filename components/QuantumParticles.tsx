@@ -6,12 +6,12 @@ const colors = [
 ];
 
 const QuantumParticles: React.FC<{
-  color?: string,
-  opacity?: number,
-  count?: number,
-  variant?: 'dots' | 'circuit' | 'mixed',
-  connections?: boolean,
-  intensity?: 'low' | 'medium' | 'high',
+  color?: string;
+  opacity?: number;
+  count?: number;
+  variant?: 'dots' | 'circuit' | 'mixed';
+  connections?: boolean;
+  intensity?: 'low' | 'medium' | 'high';
 }> = ({
   color,
   opacity = 0.1,
@@ -24,8 +24,14 @@ const QuantumParticles: React.FC<{
 
   const particles = useMemo(() => {
     const items: {
-      left: string; top: string; size: string; duration: string; delay: string;
-      isGate: boolean; gateType?: string; colorIdx: number;
+      left: string;
+      top: string;
+      size: string;
+      duration: string;
+      delay: string;
+      isGate: boolean;
+      gateType?: string;
+      colorIdx: number;
     }[] = [];
     const gateSymbols = ['H', 'X', 'Z', 'T', 'S', 'M'];
     for (let i = 0; i < count; i++) {
@@ -62,7 +68,12 @@ const QuantumParticles: React.FC<{
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
       {connections && connections_svg && (
-        <svg width="100%" height="100%" className="absolute inset-0" style={{ opacity: opacity * 0.5 * intensityMultiplier }}>
+        <svg
+          width="100%"
+          height="100%"
+          className="absolute inset-0"
+          style={{ opacity: opacity * 0.5 * intensityMultiplier }}
+        >
           {connections_svg.map((line, i) => (
             <line
               key={i}

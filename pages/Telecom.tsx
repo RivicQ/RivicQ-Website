@@ -1,6 +1,17 @@
 import { Badge } from '../components/Badge';
 import { SectionHeader } from '../components/SectionHeader';
-import { Shield, Signal, Radio, Lock, Cloud, Server, Globe, Users, CheckCircle2, ArrowRight } from 'lucide-react';
+import {
+  Shield,
+  Signal,
+  Radio,
+  Lock,
+  Cloud,
+  Server,
+  Globe,
+  Users,
+  CheckCircle2,
+  ArrowRight,
+} from 'lucide-react';
 
 const telecomFeatures = [
   {
@@ -36,7 +47,10 @@ const telecomFeatures = [
 ];
 
 const useCases = [
-  { label: 'Subscriber Privacy', desc: 'A5/3, A5/4 encryption with PQC migration path for 6G readiness' },
+  {
+    label: 'Subscriber Privacy',
+    desc: 'A5/3, A5/4 encryption with PQC migration path for 6G readiness',
+  },
   { label: 'Signaling Integrity', desc: 'MAP, CAP, SIGTRAN encryption with ML-DSA signatures' },
   { label: 'Roaming Security', desc: 'Inter-operator key exchange with hybrid PQC tunnels' },
   { label: 'IoT Device Auth', desc: 'Mass-scale device identity with PQC certificate chains' },
@@ -44,9 +58,15 @@ const useCases = [
 ];
 
 const standards = [
-  'ETSI GR QSC 001-005', '3GPP SA3', 'FIPS 203 (ML-KEM)',
-  'FIPS 204 (ML-DSA)', 'NIST SP 800-56B', 'GSMA FS.07',
-  'IETF TLS 1.3', 'PKCS#11', 'CNSA 2.0',
+  'ETSI GR QSC 001-005',
+  '3GPP SA3',
+  'FIPS 203 (ML-KEM)',
+  'FIPS 204 (ML-DSA)',
+  'NIST SP 800-56B',
+  'GSMA FS.07',
+  'IETF TLS 1.3',
+  'PKCS#11',
+  'CNSA 2.0',
 ];
 
 export default function Telecom() {
@@ -60,25 +80,48 @@ export default function Telecom() {
         />
 
         {/* Feature Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(1, 1fr)',
-          gap: 16,
-          marginBottom: 60,
-        }} className="md:grid-cols-2 lg:grid-cols-3">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(1, 1fr)',
+            gap: 16,
+            marginBottom: 60,
+          }}
+          className="md:grid-cols-2 lg:grid-cols-3"
+        >
           {telecomFeatures.map((f, i) => {
             const Icon = f.icon;
             return (
-              <div key={i} className="card card-hover" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <div style={{
-                  width: 40, height: 40, borderRadius: 10,
-                  background: 'var(--rq-primary-dim)', color: 'var(--rq-primary)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
+              <div
+                key={i}
+                className="card card-hover"
+                style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <div
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 10,
+                    background: 'var(--rq-primary-dim)',
+                    color: 'var(--rq-primary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <Icon size={18} />
                 </div>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>{f.title}</h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--rq-text-secondary)', lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
+                <p
+                  style={{
+                    fontSize: '0.82rem',
+                    color: 'var(--rq-text-secondary)',
+                    lineHeight: 1.6,
+                    margin: 0,
+                  }}
+                >
+                  {f.desc}
+                </p>
               </div>
             );
           })}
@@ -88,22 +131,38 @@ export default function Telecom() {
         <div style={{ marginBottom: 60 }}>
           <div style={{ marginBottom: 24 }}>
             <Badge variant="accent">Use Cases</Badge>
-            <h2 style={{
-              fontFamily: 'var(--rq-font-heading)', fontSize: '1.3rem', fontWeight: 700,
-              marginTop: 10, letterSpacing: '-0.02em',
-            }}>Telecom Encryption Use Cases</h2>
+            <h2
+              style={{
+                fontFamily: 'var(--rq-font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                marginTop: 10,
+                letterSpacing: '-0.02em',
+              }}
+            >
+              Telecom Encryption Use Cases
+            </h2>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {useCases.map((u, i) => (
-              <div key={i} style={{
-                display: 'flex', alignItems: 'center', gap: 14,
-                padding: '14px 20px', background: 'var(--rq-white)',
-                border: '1px solid var(--rq-border)', borderRadius: 10,
-              }}>
+              <div
+                key={i}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 14,
+                  padding: '14px 20px',
+                  background: 'var(--rq-white)',
+                  border: '1px solid var(--rq-border)',
+                  borderRadius: 10,
+                }}
+              >
                 <CheckCircle2 size={16} style={{ color: 'var(--rq-primary)', flexShrink: 0 }} />
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>{u.label}</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--rq-text-secondary)' }}>{u.desc}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--rq-text-secondary)' }}>
+                    {u.desc}
+                  </div>
                 </div>
               </div>
             ))}
@@ -111,19 +170,33 @@ export default function Telecom() {
         </div>
 
         {/* Standards */}
-        <div style={{
-          background: 'var(--rq-primary-dim)', borderRadius: 16, padding: 28,
-          border: '1px solid rgba(26,86,219,0.15)', marginBottom: 60,
-        }}>
-          <h3 style={{
-            fontFamily: 'var(--rq-font-heading)', fontSize: '1rem', fontWeight: 700,
-            marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8,
-          }}>
+        <div
+          style={{
+            background: 'var(--rq-primary-dim)',
+            borderRadius: 16,
+            padding: 28,
+            border: '1px solid rgba(26,86,219,0.15)',
+            marginBottom: 60,
+          }}
+        >
+          <h3
+            style={{
+              fontFamily: 'var(--rq-font-heading)',
+              fontSize: '1rem',
+              fontWeight: 700,
+              marginBottom: 16,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+            }}
+          >
             <Shield size={16} /> Standards & Compliance
           </h3>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {standards.map(s => (
-              <span key={s} className="tag">{s}</span>
+              <span key={s} className="tag">
+                {s}
+              </span>
             ))}
           </div>
         </div>
@@ -131,23 +204,42 @@ export default function Telecom() {
         {/* Architecture note */}
         <div className="card card-accent" style={{ padding: 28, borderColor: 'var(--rq-primary)' }}>
           <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-            <div style={{
-              width: 48, height: 48, borderRadius: 12,
-              background: 'var(--rq-primary-dim)', color: 'var(--rq-primary)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-            }}>
+            <div
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: 12,
+                background: 'var(--rq-primary-dim)',
+                color: 'var(--rq-primary)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
               <Globe size={22} />
             </div>
             <div style={{ flex: 1, minWidth: 250 }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 6 }}>Deployment Models</h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--rq-text-secondary)', lineHeight: 1.7, margin: '0 0 10px' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 6 }}>
+                Deployment Models
+              </h3>
+              <p
+                style={{
+                  fontSize: '0.85rem',
+                  color: 'var(--rq-text-secondary)',
+                  lineHeight: 1.7,
+                  margin: '0 0 10px',
+                }}
+              >
                 RivicQ CloudHSM deploys on-prem at the network edge, as a virtual HSM in cloud VPCs,
                 or as a hybrid split-key architecture. All deployments include FIPS 140-3 Level 3
                 hardware protection, QRNG entropy injection, and automated PQC key rotation.
               </p>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {['On-Prem Edge', 'Cloud vHSM', 'Hybrid Split-Key', 'Multi-Region'].map(t => (
-                  <span key={t} className="tag">{t}</span>
+                  <span key={t} className="tag">
+                    {t}
+                  </span>
                 ))}
               </div>
             </div>

@@ -11,11 +11,13 @@ const variants: Record<string, { className: string }> = {
   teal: { className: 'badge-accent' },
 };
 
-export function Badge({ children, variant = 'primary' }: { children: ReactNode; variant?: string }) {
+export function Badge({
+  children,
+  variant = 'primary',
+}: {
+  children: ReactNode;
+  variant?: string;
+}) {
   const resolved = variants[variant] || variants.primary;
-  return (
-    <span className={`badge ${resolved.className}`}>
-      {children}
-    </span>
-  );
+  return <span className={`badge ${resolved.className}`}>{children}</span>;
 }

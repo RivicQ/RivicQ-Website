@@ -124,7 +124,8 @@ export default function PrivacyProofs() {
               Zero-Knowledge Privacy Module
             </h1>
             <p style={{ color: 'var(--rq-text-secondary)', fontSize: '0.88rem', marginTop: 4 }}>
-              Generate and verify zk-SNARK proofs of compliance without revealing sensitive cryptographic assets.
+              Generate and verify zk-SNARK proofs of compliance without revealing sensitive
+              cryptographic assets.
             </p>
           </div>
         </div>
@@ -177,18 +178,18 @@ export default function PrivacyProofs() {
                 <label className="label">Claim Type</label>
                 <select
                   value={claimType}
-                  onChange={(e) => setClaimType(e.target.value)}
+                  onChange={e => setClaimType(e.target.value)}
                   className="input"
                   style={{ cursor: 'pointer' }}
                 >
-                  {CLAIM_OPTIONS.map((opt) => (
+                  {CLAIM_OPTIONS.map(opt => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
                   ))}
                 </select>
                 <p style={{ color: 'var(--rq-muted)', fontSize: '0.72rem', marginTop: 4 }}>
-                  {CLAIM_OPTIONS.find((o) => o.value === claimType)?.description}
+                  {CLAIM_OPTIONS.find(o => o.value === claimType)?.description}
                 </p>
               </div>
 
@@ -197,7 +198,7 @@ export default function PrivacyProofs() {
                 <input
                   type="text"
                   value={secretValue}
-                  onChange={(e) => setSecretValue(e.target.value)}
+                  onChange={e => setSecretValue(e.target.value)}
                   placeholder="Enter evidence value (e.g., migration status, key ID)"
                   className="input"
                   style={{ fontFamily: 'var(--rq-font-mono)', fontSize: '0.82rem' }}
@@ -253,16 +254,30 @@ export default function PrivacyProofs() {
                     <CheckCircle size={16} style={{ color: 'var(--rq-success)' }} />
                     <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>Proof Generated</span>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.82rem' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 6,
+                      fontSize: '0.82rem',
+                    }}
+                  >
                     <div>
                       <span style={{ color: 'var(--rq-muted)' }}>Proof ID: </span>
-                      <span style={{ fontFamily: 'var(--rq-font-mono)', fontSize: '0.75rem', wordBreak: 'break-all' }}>
+                      <span
+                        style={{
+                          fontFamily: 'var(--rq-font-mono)',
+                          fontSize: '0.75rem',
+                          wordBreak: 'break-all',
+                        }}
+                      >
                         {proofResult.proof_id}
                       </span>
                     </div>
                     <div>
                       <span style={{ color: 'var(--rq-muted)' }}>Claim: </span>
-                      {CLAIM_OPTIONS.find((o) => o.value === proofResult.claim_type)?.label || proofResult.claim_type}
+                      {CLAIM_OPTIONS.find(o => o.value === proofResult.claim_type)?.label ||
+                        proofResult.claim_type}
                     </div>
                     <div>
                       <span style={{ color: 'var(--rq-muted)' }}>Created: </span>
@@ -270,7 +285,12 @@ export default function PrivacyProofs() {
                     </div>
                     <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                       <button
-                        onClick={() => handleDownload(proofResult.proof_data, `proof-${proofResult.proof_id}.bin`)}
+                        onClick={() =>
+                          handleDownload(
+                            proofResult.proof_data,
+                            `proof-${proofResult.proof_id}.bin`
+                          )
+                        }
                         className="btn btn-secondary btn-sm"
                         disabled={!proofResult.proof_data}
                       >
@@ -278,7 +298,10 @@ export default function PrivacyProofs() {
                       </button>
                       <button
                         onClick={() =>
-                          handleDownload(proofResult.public_witness, `witness-${proofResult.proof_id}.bin`)
+                          handleDownload(
+                            proofResult.public_witness,
+                            `witness-${proofResult.proof_id}.bin`
+                          )
                         }
                         className="btn btn-secondary btn-sm"
                         disabled={!proofResult.public_witness}
@@ -331,7 +354,7 @@ export default function PrivacyProofs() {
                 <input
                   type="text"
                   value={verifyId}
-                  onChange={(e) => setVerifyId(e.target.value)}
+                  onChange={e => setVerifyId(e.target.value)}
                   placeholder="Paste proof ID to verify..."
                   className="input"
                   style={{ fontFamily: 'var(--rq-font-mono)', fontSize: '0.82rem' }}
@@ -511,17 +534,17 @@ export default function PrivacyProofs() {
                     </tr>
                   </thead>
                   <tbody>
-                    {proofs.map((p) => (
+                    {proofs.map(p => (
                       <tr
                         key={p.id}
                         style={{
                           borderBottom: '1px solid var(--rq-border-light)',
                           transition: 'background 150ms',
                         }}
-                        onMouseEnter={(e) => {
+                        onMouseEnter={e => {
                           e.currentTarget.style.background = 'var(--rq-surface)';
                         }}
-                        onMouseLeave={(e) => {
+                        onMouseLeave={e => {
                           e.currentTarget.style.background = 'transparent';
                         }}
                       >
@@ -539,7 +562,7 @@ export default function PrivacyProofs() {
                           {p.id}
                         </td>
                         <td style={{ padding: '14px 20px' }}>
-                          {CLAIM_OPTIONS.find((o) => o.value === p.claim_type)?.label || p.claim_type}
+                          {CLAIM_OPTIONS.find(o => o.value === p.claim_type)?.label || p.claim_type}
                         </td>
                         <td style={{ padding: '14px 20px' }}>
                           <span
@@ -554,7 +577,13 @@ export default function PrivacyProofs() {
                             {p.status}
                           </span>
                         </td>
-                        <td style={{ padding: '14px 20px', color: 'var(--rq-text-secondary)', whiteSpace: 'nowrap' }}>
+                        <td
+                          style={{
+                            padding: '14px 20px',
+                            color: 'var(--rq-text-secondary)',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
                           {formatDate(p.created_at)}
                         </td>
                         <td style={{ padding: '14px 20px', textAlign: 'right' }}>
@@ -593,14 +622,24 @@ export default function PrivacyProofs() {
         >
           <Lock size={18} style={{ color: 'var(--rq-primary)', flexShrink: 0, marginTop: 2 }} />
           <div>
-            <div style={{ fontWeight: 600, fontSize: '0.85rem', fontFamily: 'var(--rq-font-heading)' }}>
+            <div
+              style={{ fontWeight: 600, fontSize: '0.85rem', fontFamily: 'var(--rq-font-heading)' }}
+            >
               Zero-Knowledge Proofs Explained
             </div>
-            <div style={{ color: 'var(--rq-text-secondary)', fontSize: '0.8rem', lineHeight: 1.6, marginTop: 4 }}>
-              zk-SNARKs allow you to prove a statement is true without revealing the underlying data. In this demo,
-              the circuit uses MiMC hashing to prove knowledge of a secret value that matches a public commitment.
-              This enables compliance verification (e.g., 'all assets are PQ-migrated') without exposing your
-              cryptographic asset inventory. Each proof is tenant-isolated and authenticated via JWT.
+            <div
+              style={{
+                color: 'var(--rq-text-secondary)',
+                fontSize: '0.8rem',
+                lineHeight: 1.6,
+                marginTop: 4,
+              }}
+            >
+              zk-SNARKs allow you to prove a statement is true without revealing the underlying
+              data. In this demo, the circuit uses MiMC hashing to prove knowledge of a secret value
+              that matches a public commitment. This enables compliance verification (e.g., 'all
+              assets are PQ-migrated') without exposing your cryptographic asset inventory. Each
+              proof is tenant-isolated and authenticated via JWT.
             </div>
           </div>
         </div>
