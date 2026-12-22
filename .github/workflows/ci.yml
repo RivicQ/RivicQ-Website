@@ -140,10 +140,16 @@ jobs:
           name: dist
           path: dist/
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies for readiness checks
+        run: npm ci
+
       - name: Run production readiness check
-        run: |
-          chmod +x scripts/prod-check.sh
-          bash scripts/prod-check.sh
+        run: bash scripts/prod-check.sh
 
       - name: Deploy to staging server
         run: |
@@ -169,10 +175,16 @@ jobs:
           name: dist
           path: dist/
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies for readiness checks
+        run: npm ci
+
       - name: Run production readiness check
-        run: |
-          chmod +x scripts/prod-check.sh
-          bash scripts/prod-check.sh
+        run: bash scripts/prod-check.sh
 
       - name: Deploy to production server
         run: |
