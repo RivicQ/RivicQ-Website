@@ -158,9 +158,9 @@ export default function Login() {
               color: 'var(--rq-text-secondary)',
             }}
           >
-            Don't have an account?{' '}
-            <Link to="/signup" style={{ color: 'var(--rq-primary)', fontWeight: 600 }}>
-              Sign up
+            Interested in early access?{' '}
+            <Link to="/beta-signup" style={{ color: 'var(--rq-primary)', fontWeight: 600 }}>
+              Request beta access
             </Link>
           </div>
         </div>
