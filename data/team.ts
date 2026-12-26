@@ -32,7 +32,7 @@ His research focuses on side-channel analysis of cryptographic implementations a
 
 Before founding RivicQ, Revan conducted cryptographic research at TU Berlin and presented at the BSI Congress on post-quantum encryption migration. He received the SIB Deep-Tech Grant in 2025 for the development of open-source cryptographic security posture management tools.`,
   tags: ['PQC', 'HSM', 'Side-Channel Analysis', 'ETSI Ambassador', 'QSC Delegate', 'BSI Congress'],
-  photo: '/images/team/revan-sai-ande.jpg',
+  photo: `${import.meta.env.BASE_URL}images/team/revan-sai-ande.svg`,
   linkedin: 'https://www.linkedin.com/in/revan-sai-ande',
 };
 
@@ -103,7 +103,7 @@ Her expertise spans cryptographic protocol design, security certification (FIPS 
 
 She leads the development of RivicQ's compliance automation tools, enabling organizations to map their cryptographic posture against evolving regulatory requirements.`,
     tags: ['PQC Standards', 'DORA/NIS2', 'FIPS 140', 'Regulatory Strategy'],
-    photo: '/images/team/helen.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/helen.svg`,
     linkedin: 'https://linkedin.com/in/helen-encryption',
   },
   {
@@ -117,7 +117,7 @@ With deep expertise in hardware security module deployment, Aya has architected 
 
 Aya leads RivicQ's technical advisory engagements, helping enterprise customers design their post-quantum migration roadmaps and select appropriate cryptographic controls for their threat models.`,
     tags: ['Zero Trust', 'HSM Architecture', 'Cloud Security', 'PKI'],
-    photo: '/images/team/aya.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/aya.svg`,
     linkedin: 'https://linkedin.com/in/aya-security',
   },
   {
@@ -131,7 +131,7 @@ His work includes the HSM integration layer that bridges RivicQ's CloudHSM with 
 
 Before RivicQ, Okan built cryptographic libraries for embedded systems and contributed to open-source crypto projects. He is a recognized expert in constant-time programming and side-channel attack countermeasures.`,
     tags: ['ML-KEM', 'ML-DSA', 'Constant-Time', 'PKCS#11', 'Performance'],
-    photo: '/images/team/okan.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/okan.svg`,
     linkedin: 'https://linkedin.com/in/okan-crypto',
   },
   {
@@ -145,7 +145,7 @@ His expertise includes designing multi-region HSM deployments with automated key
 
 Patrik is a strong advocate for immutable infrastructure and security automation, ensuring that RivicQ's platform meets the operational requirements of Tier 1 financial institutions and critical infrastructure operators.`,
     tags: ['Kubernetes', 'Terraform', 'CloudHSM', 'SRE', 'Zero-Downtime'],
-    photo: '/images/team/patrik.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/patrik.svg`,
     linkedin: 'https://linkedin.com/in/patrik-infra',
   },
 ];
@@ -157,7 +157,7 @@ export const advisors: Advisor[] = [
     role: 'Cryptographic Hardware Security Advisor',
     affiliation: 'TU Berlin · Security in Telecommunications',
     bio: 'Leading researcher in hardware security, side-channel analysis, and post-quantum cryptography. Professor at TU Berlin and head of the Security in Telecommunications research group. His work on HSM security and physical attacks is foundational to the field.',
-    photo: '/images/team/advisor-jean-pierre.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/advisor-jean-pierre.svg`,
     linkedin: 'https://linkedin.com/in/jean-pierre-seifert',
   },
   {
@@ -166,7 +166,7 @@ export const advisors: Advisor[] = [
     role: 'Innovation & Commercialization Advisor',
     affiliation: 'Humboldt Innovation',
     bio: 'Technology transfer and innovation management expert at Humboldt Innovation, Humboldt-Universität zu Berlin. Specializes in deep-tech commercialization, spin-out creation, and research-to-market strategies for quantum technologies.',
-    photo: '/images/team/advisor-andre.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/advisor-andre.svg`,
     linkedin: 'https://linkedin.com/in/andre-nikolski',
   },
   {
@@ -175,7 +175,7 @@ export const advisors: Advisor[] = [
     role: 'Quantum Computing Advisor',
     affiliation: 'IBM Quantum',
     bio: 'Quantum computing expert at IBM Quantum, advising on quantum-safe cryptography integration and quantum algorithm development. Deep experience in the intersection of quantum computing and cryptographic infrastructure.',
-    photo: '/images/team/advisor-sebastian.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/advisor-sebastian.svg`,
     linkedin: 'https://linkedin.com/in/sebastian-grodzietzki',
   },
   {
@@ -184,7 +184,7 @@ export const advisors: Advisor[] = [
     role: 'Ecosystem & Policy Advisor',
     affiliation: 'Berlin Partner für Wirtschaft und Technologie',
     bio: "Startup ecosystem and innovation policy expert at Berlin Partner. Advises on Berlin's deep tech landscape, funding programs, and connects startups with enterprise partners and government stakeholders.",
-    photo: '/images/team/advisor-norbert.jpg',
+    photo: `${import.meta.env.BASE_URL}images/team/advisor-norbert.svg`,
     linkedin: 'https://linkedin.com/in/norbert-herrmann',
   },
 ];
