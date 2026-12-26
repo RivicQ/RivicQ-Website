@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/',
+  // The same hash-routed build runs at the domain root and under a Pages project path.
+  base: './',
   plugins: [react()],
   build: {
     sourcemap: false,
