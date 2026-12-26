@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Badge } from '../components/Badge';
 import {
   Shield,
@@ -8,7 +9,6 @@ import {
   CheckCircle,
   ArrowRight,
   Database,
-  RefreshCw,
 } from 'lucide-react';
 
 export default function CSPMDashboard() {
@@ -26,7 +26,7 @@ export default function CSPMDashboard() {
           }}
         >
           <div>
-            <Badge variant="primary">CSPM Dashboard</Badge>
+            <Badge variant="primary">CSPM Dashboard · Demo</Badge>
             <h1
               style={{
                 fontFamily: 'var(--rq-font-heading)',
@@ -39,17 +39,12 @@ export default function CSPMDashboard() {
               Cryptographic Security Posture
             </h1>
             <p style={{ color: 'var(--rq-text-secondary)', fontSize: '0.88rem', marginTop: 4 }}>
-              Scan, assess, and migrate your cryptographic assets to post-quantum security.
+              Sample data only. Request a pilot to assess your own assets.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button className="btn btn-secondary btn-sm">
-              <RefreshCw size={14} /> Refresh
-            </button>
-            <button className="btn btn-primary btn-sm">
-              <Search size={14} /> New Scan
-            </button>
-          </div>
+          <Link to="/enterprise?product=Pilot%20Program" className="btn btn-primary btn-sm">
+            Request a Pilot <ArrowRight size={14} />
+          </Link>
         </div>
 
         <div
@@ -325,7 +320,7 @@ export default function CSPMDashboard() {
               marginBottom: 14,
             }}
           >
-            Quick Actions
+            Available in a Pilot
           </h2>
           <div
             style={{ display: 'grid', gridTemplateColumns: 'repeat(1, 1fr)', gap: 12 }}
@@ -334,13 +329,13 @@ export default function CSPMDashboard() {
             {[
               {
                 icon: Search,
-                label: 'Run CSPM Scan',
+                label: 'CSPM Scan',
                 desc: 'Discover cryptographic assets across repos, containers, and cloud VPCs',
                 color: 'var(--rq-primary)',
               },
               {
                 icon: FileCode,
-                label: 'Generate QBOM Report',
+                label: 'QBOM Report',
                 desc: 'Export full inventory with Q-score risk assessment',
                 color: 'var(--rq-accent)',
               },
@@ -357,7 +352,7 @@ export default function CSPMDashboard() {
                 color: 'var(--rq-blue)',
               },
             ].map(({ icon: Icon, label, desc, color }, i) => (
-              <button
+              <div
                 key={i}
                 style={{
                   display: 'flex',
@@ -367,22 +362,10 @@ export default function CSPMDashboard() {
                   background: 'var(--rq-white)',
                   border: '1px solid var(--rq-border)',
                   borderRadius: 12,
-                  cursor: 'pointer',
                   textAlign: 'left',
                   fontFamily: 'inherit',
                   fontSize: 'inherit',
                   color: 'inherit',
-                  transition: 'all 200ms',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = color;
-                  e.currentTarget.style.boxShadow = 'var(--rq-shadow-sm)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = 'var(--rq-border)';
-                  e.currentTarget.style.boxShadow = 'none';
-                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -412,7 +395,7 @@ export default function CSPMDashboard() {
                 >
                   {desc}
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         </div>
@@ -442,9 +425,9 @@ export default function CSPMDashboard() {
               report.
             </div>
           </div>
-          <a href="/enterprise" className="btn btn-primary btn-sm">
-            Start Pilot <ArrowRight size={14} />
-          </a>
+          <Link to="/enterprise?product=Pilot%20Program" className="btn btn-primary btn-sm">
+            Request a Pilot <ArrowRight size={14} />
+          </Link>
         </div>
       </div>
     </div>
