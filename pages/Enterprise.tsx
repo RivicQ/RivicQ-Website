@@ -8,6 +8,7 @@ import { products } from '../data/products';
 
 const productOptions = [
   { value: '', label: 'General Inquiry' },
+  { value: 'Enterprise Encryption Suite', label: 'Enterprise Encryption Suite' },
   ...products.map(p => ({ value: p.name, label: p.name })),
   { value: 'Investor Relations', label: 'Investor Relations (Pre-Seed / Seed)' },
   { value: 'Partnership', label: 'Partnership Opportunity' },
