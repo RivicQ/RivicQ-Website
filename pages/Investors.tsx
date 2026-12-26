@@ -112,9 +112,9 @@ export default function Investors() {
         <div style={{ marginTop: 40 }}>
           <CTABlock
             title="Investor Materials"
-            text="Download our pitch deck and encryption infrastructure overview."
-            label="View Pitch Deck"
-            href="/pitch-deck"
+            text="Request our pitch deck and encryption infrastructure overview."
+            label="Request Investor Materials"
+            href="/enterprise?product=Investor%20Relations"
           />
         </div>
       </div>
