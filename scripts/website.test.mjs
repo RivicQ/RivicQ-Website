@@ -15,6 +15,27 @@ import passport from 'passport';
 const loopback = '127.0.0.1';
 const scripts = fileURLToPath(new URL('.', import.meta.url));
 
+test('public pages link to registered routes through the hash router', async () => {
+  const source = name => readFile(join(scripts, '..', name), 'utf8');
+  const app = await source('App.tsx');
+  const routes = new Set([...app.matchAll(/<Route\s+path="([^"]+)"/g)].map(match => match[1]));
+  assert.ok(routes.has('/beta-signup'));
+  const files = [...app.matchAll(/import\('\.\/(pages\/[^']+)'\)/g)].map(m => m[1] + '.tsx');
+  assert.ok(files.includes('pages/Login.tsx') && files.includes('pages/SDK.tsx'));
+  for (const file of files) {
+    const page = await source(file);
+    // /platform is a separate app served by Express.
+    for (const [, href] of page.matchAll(/<a\s[^>]*\bhref="(\/[^"]*)"/g)) {
+      assert.equal(href, '/platform', file + ' bypasses the hash router');
+    }
+    for (const [, target] of page.matchAll(/\b(?:to|href)="(\/[^"]*)"/g)) {
+      const path = target.split(/[?#]/)[0];
+      const matches = routes.has(path) || (routes.has('/blog/:id') && /^\/blog\/[^/]+$/.test(path));
+      assert.ok(matches, file + ' links to an unknown route ' + target);
+    }
+  }
+});
+
 async function listen(t, server) {
   server.listen(0, loopback);
   await once(server, 'listening');
