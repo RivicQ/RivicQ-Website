@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Badge } from '../components/Badge';
 import { SectionHeader } from '../components/SectionHeader';
 
@@ -981,12 +982,12 @@ export default function Partner() {
               organizations of all sizes — from research labs to global system integrators.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <a href="/enterprise" className="btn btn-primary">
+              <Link to="/enterprise?product=Partnership" className="btn btn-primary">
                 Apply for Partnership <ArrowRight size={16} />
-              </a>
-              <a href="/ecosystem" className="btn btn-secondary">
+              </Link>
+              <Link to="/ecosystem" className="btn btn-secondary">
                 View Ecosystem <ExternalLink size={14} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
