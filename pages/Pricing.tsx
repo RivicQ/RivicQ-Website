@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Badge } from '../components/Badge';
 import { SectionHeader } from '../components/SectionHeader';
 import { CTABlock } from '../components/CTABlock';
@@ -85,12 +86,12 @@ export default function Pricing() {
         >
           <span style={{ color: 'var(--rq-encrypt)', fontWeight: 600 }}>Pre-seed / Seed:</span>{' '}
           Pilot pricing available for qualifying enterprises.{' '}
-          <a
-            href="/enterprise?product=Investor%20Relations"
+          <Link
+            to="/enterprise?product=Investor%20Relations"
             style={{ color: 'var(--rq-encrypt)', fontWeight: 600 }}
           >
             Investor inquiries welcome →
-          </a>
+          </Link>
         </div>
 
         <div
@@ -193,8 +194,8 @@ export default function Pricing() {
                 ))}
               </ul>
               <div style={{ marginTop: 16 }}>
-                <a
-                  href={plan.ctaLink}
+                <Link
+                  to={plan.ctaLink}
                   {...(plan.ctaLink.startsWith('http')
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
@@ -213,7 +214,7 @@ export default function Pricing() {
                   }}
                 >
                   {plan.cta}
-                </a>
+                </Link>
               </div>
             </div>
           ))}
