@@ -1,9 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Shield, AlertTriangle, CheckCircle2, XCircle, Clock, TrendingUp, 
-  TrendingDown, Activity, Server, Key, Lock, Eye, RefreshCw, 
-  Download, Bell, ChevronRight, BarChart3, PieChart, LineChart,
-  Database, Cloud, Cpu, ShieldCheck, AlertOctagon, FileText
+import {
+  Shield,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  TrendingUp,
+  TrendingDown,
+  Activity,
+  Server,
+  Key,
+  Lock,
+  Eye,
+  RefreshCw,
+  Download,
+  Bell,
+  ChevronRight,
+  BarChart3,
+  PieChart,
+  LineChart,
+  Database,
+  Cloud,
+  Cpu,
+  ShieldCheck,
+  AlertOctagon,
+  FileText,
 } from 'lucide-react';
 
 interface MetricCardProps {
@@ -18,14 +39,21 @@ interface MetricCardProps {
 const MetricCard: React.FC<MetricCardProps> = ({ title, value, change, trend, icon, color }) => (
   <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-lg transition-all">
     <div className="flex items-start justify-between mb-4">
-      <div className={`p-3 rounded-xl ${color}`}>
-        {icon}
-      </div>
-      <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full ${
-        trend === 'up' ? 'bg-emerald-50 text-emerald-600' : 
-        trend === 'down' ? 'bg-red-50 text-red-600' : 'bg-slate-100 text-slate-600'
-      }`}>
-        {trend === 'up' ? <TrendingUp aria-hidden="true" size={12} /> : trend === 'down' ? <TrendingDown aria-hidden="true" size={12} /> : null}
+      <div className={`p-3 rounded-xl ${color}`}>{icon}</div>
+      <div
+        className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full ${
+          trend === 'up'
+            ? 'bg-emerald-50 text-emerald-600'
+            : trend === 'down'
+              ? 'bg-red-50 text-red-600'
+              : 'bg-slate-100 text-slate-600'
+        }`}
+      >
+        {trend === 'up' ? (
+          <TrendingUp aria-hidden="true" size={12} />
+        ) : trend === 'down' ? (
+          <TrendingDown aria-hidden="true" size={12} />
+        ) : null}
         {change}
       </div>
     </div>
@@ -65,18 +93,81 @@ const CISODashboard: React.FC = () => {
   }, [isLive]);
 
   const metrics: MetricCardProps[] = [
-    { title: 'Crypto Assets Scanned', value: '12,847', change: '+342', trend: 'up', icon: <Key aria-hidden="true" size={20} className="text-blue-600" />, color: 'bg-blue-50' },
-    { title: 'Critical Vulnerabilities', value: '3', change: '-2', trend: 'down', icon: <AlertOctagon aria-hidden="true" size={20} className="text-red-600" />, color: 'bg-red-50' },
-    { title: 'PQC Readiness Score', value: '78%', change: '+12%', trend: 'up', icon: <ShieldCheck aria-hidden="true" size={20} className="text-emerald-600" />, color: 'bg-emerald-50' },
-    { title: 'Compliance Status', value: '94%', change: '+3%', trend: 'up', icon: <CheckCircle2 aria-hidden="true" size={20} className="text-indigo-600" />, color: 'bg-indigo-50' },
+    {
+      title: 'Crypto Assets Scanned',
+      value: '12,847',
+      change: '+342',
+      trend: 'up',
+      icon: <Key aria-hidden="true" size={20} className="text-blue-600" />,
+      color: 'bg-blue-50',
+    },
+    {
+      title: 'Critical Vulnerabilities',
+      value: '3',
+      change: '-2',
+      trend: 'down',
+      icon: <AlertOctagon aria-hidden="true" size={20} className="text-red-600" />,
+      color: 'bg-red-50',
+    },
+    {
+      title: 'PQC Readiness Score',
+      value: '78%',
+      change: '+12%',
+      trend: 'up',
+      icon: <ShieldCheck aria-hidden="true" size={20} className="text-emerald-600" />,
+      color: 'bg-emerald-50',
+    },
+    {
+      title: 'Compliance Status',
+      value: '94%',
+      change: '+3%',
+      trend: 'up',
+      icon: <CheckCircle2 aria-hidden="true" size={20} className="text-indigo-600" />,
+      color: 'bg-indigo-50',
+    },
   ];
 
   const vulnerabilities: VulnerabilityItem[] = [
-    { id: 'V001', severity: 'critical', title: 'RSA-1024 Key Detected', location: '/auth/service.ts:47', algorithm: 'RSA-1024', age: '2 days' },
-    { id: 'V002', severity: 'critical', title: 'Hardcoded API Secret', location: '/config/keys.json', algorithm: 'AES-128', age: '5 days' },
-    { id: 'V003', severity: 'critical', title: 'SHA-1 Certificate', location: '/certs/root_ca.pem', algorithm: 'SHA-1', age: '1 day' },
-    { id: 'V004', severity: 'high', title: 'MD5 Hash Usage', location: '/lib/crypto.ts:89', algorithm: 'MD5', age: '3 days' },
-    { id: 'V005', severity: 'medium', title: 'ECDSA Weak Curve', location: '/wallet/signer.ts', algorithm: 'P-192', age: '1 week' },
+    {
+      id: 'V001',
+      severity: 'critical',
+      title: 'RSA-1024 Key Detected',
+      location: '/auth/service.ts:47',
+      algorithm: 'RSA-1024',
+      age: '2 days',
+    },
+    {
+      id: 'V002',
+      severity: 'critical',
+      title: 'Hardcoded API Secret',
+      location: '/config/keys.json',
+      algorithm: 'AES-128',
+      age: '5 days',
+    },
+    {
+      id: 'V003',
+      severity: 'critical',
+      title: 'SHA-1 Certificate',
+      location: '/certs/root_ca.pem',
+      algorithm: 'SHA-1',
+      age: '1 day',
+    },
+    {
+      id: 'V004',
+      severity: 'high',
+      title: 'MD5 Hash Usage',
+      location: '/lib/crypto.ts:89',
+      algorithm: 'MD5',
+      age: '3 days',
+    },
+    {
+      id: 'V005',
+      severity: 'medium',
+      title: 'ECDSA Weak Curve',
+      location: '/wallet/signer.ts',
+      algorithm: 'P-192',
+      age: '1 week',
+    },
   ];
 
   const complianceData: ComplianceItem[] = [
@@ -104,21 +195,31 @@ const CISODashboard: React.FC = () => {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'critical': return 'bg-red-100 text-red-700 border-red-200';
-      case 'high': return 'bg-orange-100 text-orange-700 border-orange-200';
-      case 'medium': return 'bg-amber-100 text-amber-700 border-amber-200';
-      case 'low': return 'bg-emerald-100 text-emerald-700 border-emerald-200';
-      default: return 'bg-slate-100 text-slate-700';
+      case 'critical':
+        return 'bg-red-100 text-red-700 border-red-200';
+      case 'high':
+        return 'bg-orange-100 text-orange-700 border-orange-200';
+      case 'medium':
+        return 'bg-amber-100 text-amber-700 border-amber-200';
+      case 'low':
+        return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+      default:
+        return 'bg-slate-100 text-slate-700';
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'compliant': return <CheckCircle2 aria-hidden="true" size={16} className="text-emerald-600" />;
-      case 'partial': return <Clock aria-hidden="true" size={16} className="text-amber-600" />;
-      case 'non-compliant': return <XCircle aria-hidden="true" size={16} className="text-red-600" />;
-      case 'pending': return <Activity aria-hidden="true" size={16} className="text-blue-600" />;
-      default: return null;
+      case 'compliant':
+        return <CheckCircle2 aria-hidden="true" size={16} className="text-emerald-600" />;
+      case 'partial':
+        return <Clock aria-hidden="true" size={16} className="text-amber-600" />;
+      case 'non-compliant':
+        return <XCircle aria-hidden="true" size={16} className="text-red-600" />;
+      case 'pending':
+        return <Activity aria-hidden="true" size={16} className="text-blue-600" />;
+      default:
+        return null;
     }
   };
 
@@ -129,10 +230,14 @@ const CISODashboard: React.FC = () => {
         <div>
           <div className="flex items-center gap-3 mb-2">
             <h3 className="text-2xl font-serif font-bold text-slate-900">CISO Command Center</h3>
-            <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-              isLive ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
-            }`}>
-              <div className={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+            <span
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                isLive ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
+              }`}
+            >
+              <div
+                className={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`}
+              />
               {isLive ? 'Live' : 'Paused'}
             </span>
           </div>
@@ -141,7 +246,7 @@ const CISODashboard: React.FC = () => {
           </p>
         </div>
         <div className="flex gap-2">
-          <button 
+          <button
             onClick={() => setIsLive(!isLive)}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
               isLive ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600'
@@ -159,13 +264,13 @@ const CISODashboard: React.FC = () => {
 
       {/* View Tabs */}
       <div className="flex gap-2 mb-6 border-b border-slate-200 pb-4">
-        {(['overview', 'risks', 'compliance'] as const).map((view) => (
+        {(['overview', 'risks', 'compliance'] as const).map(view => (
           <button
             key={view}
             onClick={() => setSelectedView(view)}
             className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-              selectedView === view 
-                ? 'bg-slate-900 text-white' 
+              selectedView === view
+                ? 'bg-slate-900 text-white'
                 : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300'
             }`}
           >
@@ -200,7 +305,7 @@ const CISODashboard: React.FC = () => {
                   <span className="text-sm font-bold text-slate-900">{item.value}</span>
                 </div>
                 <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div 
+                  <div
                     className={`h-full ${item.color} rounded-full transition-all duration-500`}
                     style={{ width: `${(item.value / 90) * 100}%` }}
                   />
@@ -226,24 +331,26 @@ const CISODashboard: React.FC = () => {
             {scanHistory.map((item, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-2">
                 <div className="w-full flex flex-col-reverse gap-1" style={{ height: '120px' }}>
-                  <div 
+                  <div
                     className="w-full bg-emerald-200 rounded-t transition-all hover:bg-emerald-300"
                     style={{ height: `${(item.low / 50) * 100}%` }}
                   />
-                  <div 
+                  <div
                     className="w-full bg-amber-400 rounded-t transition-all hover:bg-amber-500"
                     style={{ height: `${(item.medium / 30) * 100}%` }}
                   />
-                  <div 
+                  <div
                     className="w-full bg-orange-500 rounded-t transition-all hover:bg-orange-600"
                     style={{ height: `${(item.high / 10) * 100}%` }}
                   />
-                  <div 
+                  <div
                     className="w-full bg-red-600 rounded-t transition-all hover:bg-red-700"
                     style={{ height: `${(item.critical / 5) * 100}%` }}
                   />
                 </div>
-                <span className="text-[9px] text-slate-400 font-medium">{item.date.split('-')[2]}</span>
+                <span className="text-[9px] text-slate-400 font-medium">
+                  {item.date.split('-')[2]}
+                </span>
               </div>
             ))}
           </div>
@@ -279,9 +386,14 @@ const CISODashboard: React.FC = () => {
             </button>
           </div>
           <div className="space-y-3">
-            {vulnerabilities.slice(0, 4).map((vuln) => (
-              <div key={vuln.id} className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100 hover:border-slate-200 transition-all">
-                <div className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase border ${getSeverityColor(vuln.severity)}`}>
+            {vulnerabilities.slice(0, 4).map(vuln => (
+              <div
+                key={vuln.id}
+                className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100 hover:border-slate-200 transition-all"
+              >
+                <div
+                  className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase border ${getSeverityColor(vuln.severity)}`}
+                >
                   {vuln.severity}
                 </div>
                 <div className="flex-grow min-w-0">
@@ -317,10 +429,13 @@ const CISODashboard: React.FC = () => {
                 <div className="text-right">
                   <div className="text-sm font-bold text-slate-900">{item.score}%</div>
                   <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div 
+                    <div
                       className={`h-full rounded-full ${
-                        item.score >= 80 ? 'bg-emerald-500' : 
-                        item.score >= 60 ? 'bg-amber-500' : 'bg-red-500'
+                        item.score >= 80
+                          ? 'bg-emerald-500'
+                          : item.score >= 60
+                            ? 'bg-amber-500'
+                            : 'bg-red-500'
                       }`}
                       style={{ width: `${item.score}%` }}
                     />

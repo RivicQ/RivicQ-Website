@@ -34,6 +34,7 @@ const Services = React.lazy(() => import('./pages/Services'));
 const UseCases = React.lazy(() => import('./pages/UseCases'));
 const Careers = React.lazy(() => import('./pages/Careers'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
+const BetaSignup = React.lazy(() => import('./pages/BetaSignup'));
 const Login = React.lazy(() => import('./pages/Login'));
 const Dashboard = React.lazy(() => import('./pages/Dashboard'));
 const PrivacyProofs = React.lazy(() => import('./pages/PrivacyProofs'));
@@ -72,6 +73,7 @@ const titles: Record<string, string> = {
   '/enterprise': 'Enterprise Encryption — Talk to Us | RivicQ',
   '/research': 'PQC Encryption Research & R&D | RivicQ',
   '/partner': 'Partner Program — Technology & Channel Partners | RivicQ',
+  '/beta-signup': 'Request Beta Access | RivicQ',
   '/login': 'Sign In — RivicQ Dashboard',
   '/dashboard': 'CSPM Dashboard — RivicQ',
 };
@@ -86,8 +88,18 @@ const RouteHandler = () => {
 };
 
 const PageLoader = () => (
-  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--rq-primary)" strokeWidth="2" style={{ animation: 'spin 1s linear infinite' }}>
+  <div
+    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}
+  >
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--rq-primary)"
+      strokeWidth="2"
+      style={{ animation: 'spin 1s linear infinite' }}
+    >
       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
     </svg>
   </div>
@@ -134,6 +146,7 @@ const App: React.FC = () => {
               <Route path="/research" element={<QuantumResearch />} />
               <Route path="/privacy-proofs" element={<PrivacyProofs />} />
               <Route path="/partner" element={<Partner />} />
+              <Route path="/beta-signup" element={<BetaSignup />} />
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="*" element={<NotFound />} />

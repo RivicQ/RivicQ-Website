@@ -34,9 +34,11 @@ const CookieConsent: React.FC = () => {
         <div className="flex-grow text-center md:text-left">
           <h3 className="font-bold text-slate-900 mb-1">We value your privacy</h3>
           <p className="text-sm text-slate-600">
-            We use cookies to enhance your browsing experience and analyze site traffic. 
-            By clicking "Accept", you consent to our use of cookies. 
-            <Link to="/cookie-policy" className="text-sky-500 hover:underline ml-1">Learn more</Link>
+            We use cookies to enhance your browsing experience and analyze site traffic. By clicking
+            "Accept", you consent to our use of cookies.
+            <Link to="/cookie-policy" className="text-sky-500 hover:underline ml-1">
+              Learn more
+            </Link>
           </p>
         </div>
         <div className="flex gap-3 shrink-0">

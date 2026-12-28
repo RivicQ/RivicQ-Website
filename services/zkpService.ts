@@ -36,17 +36,20 @@ export const CLAIM_OPTIONS: { value: string; label: string; description: string 
   {
     value: 'pqc_migration_status',
     label: 'PQC Migration Status',
-    description: 'Proves migration of cryptographic assets to post-quantum standards without revealing asset details.',
+    description:
+      'Proves migration of cryptographic assets to post-quantum standards without revealing asset details.',
   },
   {
     value: 'no_weak_keys',
     label: 'No Weak Keys',
-    description: 'Proves absence of weak cryptographic keys (RSA-1024, MD5, etc.) without exposing the key inventory.',
+    description:
+      'Proves absence of weak cryptographic keys (RSA-1024, MD5, etc.) without exposing the key inventory.',
   },
   {
     value: 'compliant_status',
     label: 'Compliance Status',
-    description: 'Proves regulatory compliance (DORA, NIS2) without disclosing specific control evidence.',
+    description:
+      'Proves regulatory compliance (DORA, NIS2) without disclosing specific control evidence.',
   },
 ];
 

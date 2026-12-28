@@ -53,15 +53,17 @@ fi
 
 # ────────────────────────────────────────────────────────────────────────────
 header "3. Dependencies"
-if [ -d node_modules ]; then
-  npm ls --depth=0 --quiet 2>/dev/null | grep -q 'UNMET' && fail "Unmet dependencies" || pass "Dependencies installed"
+if [ ! -d node_modules ]; then
+  fail "node_modules missing — run npm ci"
+elif npm ls --depth=0 --quiet >/dev/null; then
+  pass "Dependencies installed"
 else
-  fail "node_modules missing — run npm install"
+  fail "Dependency verification failed"
 fi
 
 # ────────────────────────────────────────────────────────────────────────────
 header "4. TypeScript Check"
-if npx tsc --noEmit 2>&1; then
+if npm run typecheck; then
   pass "TypeScript check passed"
 else
   fail "TypeScript has errors"
@@ -69,10 +71,10 @@ fi
 
 # ────────────────────────────────────────────────────────────────────────────
 header "5. Lint Check"
-if npx tsc --noEmit 2>&1 | grep -q "error"; then
-  fail "Lint check has errors"
-else
+if npm run lint; then
   pass "Lint check passed"
+else
+  fail "Lint check failed"
 fi
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -90,17 +92,10 @@ fi
 
 # ────────────────────────────────────────────────────────────────────────────
 header "7. Security Audit"
-AUDIT_OUTPUT=$(npm audit --audit-level=high 2>&1 || true)
-if echo "$AUDIT_OUTPUT" | grep -q "found 0 vulnerabilities"; then
+if npm audit --audit-level=high; then
   pass "npm audit: no high/critical vulnerabilities"
 else
-  CRIT=$(echo "$AUDIT_OUTPUT" | grep -oP '\d+(?= critical)' || echo "0")
-  HIGH=$(echo "$AUDIT_OUTPUT" | grep -oP '\d+(?= high)' || echo "0")
-  if [ "$CRIT" = "0" ] && [ "$HIGH" = "0" ]; then
-    pass "npm audit: moderate or lower only"
-  else
-    warn "npm audit: $CRIT critical, $HIGH high — review before production"
-  fi
+  fail "npm audit failed or reported high/critical findings"
 fi
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -138,7 +133,9 @@ $ALL_OK && pass "All critical files present" || fail "Missing critical files"
 
 # ────────────────────────────────────────────────────────────────────────────
 header "11. Git Status"
-if git diff --stat 2>/dev/null | grep -q .; then
+if ! changes=$(git status --porcelain 2>/dev/null); then
+  warn "Unable to determine Git status"
+elif [ -n "$changes" ]; then
   warn "Working tree has uncommitted changes"
 else
   pass "Working tree clean"

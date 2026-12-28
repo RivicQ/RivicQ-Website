@@ -29,12 +29,12 @@ interface AnimatedItemProps {
   duration?: number;
 }
 
-export const AnimatedItem: React.FC<AnimatedItemProps> = ({ 
-  children, 
-  className = '', 
-  delay = 0, 
+export const AnimatedItem: React.FC<AnimatedItemProps> = ({
+  children,
+  className = '',
+  delay = 0,
   direction = 'up',
-  duration = 700 
+  duration = 700,
 }) => {
   const { ref, isVisible } = useIntersectionObserver();
 
@@ -43,7 +43,7 @@ export const AnimatedItem: React.FC<AnimatedItemProps> = ({
     down: '-translate-y-8',
     left: '-translate-x-8',
     right: 'translate-x-8',
-    none: ''
+    none: '',
   };
 
   return (
@@ -52,9 +52,11 @@ export const AnimatedItem: React.FC<AnimatedItemProps> = ({
       className={`transition-all ease-out ${className}`}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translate(0, 0)' : `translate(${direction === 'left' ? '-30px' : direction === 'right' ? '30px' : '0'}, ${direction === 'up' ? '30px' : direction === 'down' ? '-30px' : '0'})`,
+        transform: isVisible
+          ? 'translate(0, 0)'
+          : `translate(${direction === 'left' ? '-30px' : direction === 'right' ? '30px' : '0'}, ${direction === 'up' ? '30px' : direction === 'down' ? '-30px' : '0'})`,
         transitionDuration: `${duration}ms`,
-        transitionDelay: `${delay}ms`
+        transitionDelay: `${delay}ms`,
       }}
     >
       {children}
@@ -75,15 +77,12 @@ export const StaggeredAnimation: React.FC<StaggeredAnimationProps> = ({
   className = '',
   itemClassName = '',
   staggerDelay = 100,
-  baseDelay = 0
+  baseDelay = 0,
 }) => {
   return (
     <div className={className}>
       {React.Children.map(children, (child, index) => (
-        <AnimatedItem 
-          delay={baseDelay + (index * staggerDelay)}
-          className={itemClassName}
-        >
+        <AnimatedItem delay={baseDelay + index * staggerDelay} className={itemClassName}>
           {child}
         </AnimatedItem>
       ))}
@@ -121,24 +120,16 @@ export const useCountUp = (end: number, duration: number = 2000, start: number =
   return { ref, count };
 };
 
-export const PulseAnimation: React.FC<{ children: ReactNode; className?: string }> = ({ 
-  children, 
-  className = '' 
-}) => (
-  <div className={`animate-pulse ${className}`}>
-    {children}
-  </div>
-);
+export const PulseAnimation: React.FC<{ children: ReactNode; className?: string }> = ({
+  children,
+  className = '',
+}) => <div className={`animate-pulse ${className}`}>{children}</div>;
 
-export const FadeInAnimation: React.FC<{ 
-  children: ReactNode; 
-  className?: string; 
-  duration?: number 
-}> = ({ 
-  children, 
-  className = '', 
-  duration = 500 
-}) => {
+export const FadeInAnimation: React.FC<{
+  children: ReactNode;
+  className?: string;
+  duration?: number;
+}> = ({ children, className = '', duration = 500 }) => {
   const [opacity, setOpacity] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -160,9 +151,9 @@ export const FadeInAnimation: React.FC<{
     <div
       ref={ref}
       className={className}
-      style={{ 
+      style={{
         opacity,
-        transition: `opacity ${duration}ms ease-out`
+        transition: `opacity ${duration}ms ease-out`,
       }}
     >
       {children}
